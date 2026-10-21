@@ -249,3 +249,23 @@ Row-Level Security is enforced at the database level. Guests see only their own 
 Guests create accounts during the check-in wizard without email verification. Supabase email confirmation is intentionally not required — adding friction at that step causes drop-off. The booking number + last name verification before account creation is the identity gate.
 
 To enable email confirmation anyway: Supabase → Authentication → Email → Enable email confirmations. You will also need to handle the confirmation callback redirect (`/auth/callback`).
+
+## Multi-company design workspace
+
+This first UI iteration adds a shared hospitality design inspired by the HTML references in `Template/`. It uses a separate sample-content model: it does **not** migrate existing properties, change database permissions, or connect the new company management screens to Supabase.
+
+- `/` — visual workspace with company filtering, company creation/editing, apartment creation/editing, and an editable company landing-page preview. Use the sidebar to switch views.
+- `/admin`, `/admin/companies`, `/admin/apartments`, `/admin/pages` — the same design tools inside the existing authenticated admin shell. Existing check-ins, guests, property settings, and exports remain accessible.
+- `/check-in/skyviews` — example company landing page.
+- `/check-in/skyviews/apartments/sky-park-i` — example apartment guest guide. The short `/check-in/skyviews/sky-park-i` address redirects here.
+- `/welcome?company=skyviews&apartment=sky-park-i` — branded onboarding. Without Supabase configuration this shows an explicitly labelled form preview; with configuration it wraps the existing reservation wizard. Company/apartment parameters currently provide presentation context only; reservation verification is unchanged.
+
+Company and apartment edits are stored under `checkin-design-workspace-v1` in browser local storage. Changes survive reloads and are shared between tabs on the same origin, but are not shared with other browsers, devices, or hosts. Guest pages consume the same content. Draft company pages and draft apartment guides are hidden unless opened using `?preview=1`. These draft controls are for the visual prototype, not production access control. Public guides contain no door PINs or Wi-Fi passwords.
+
+For a single-company deployment such as `checkin.company.name`, set server environment variable `CHECKIN_COMPANY_SLUG=skyviews`. The root then shows that company's landing page, and `/apartments/sky-park-i` shows its guide. This is a deployment-level mapping; dynamic custom-domain verification and routing are not implemented yet. Leave this variable unset to explore the workspace at `/`.
+
+Run `npm ci` and `npm run dev`. The visual workspace, public guides, sign-in UI, and onboarding preview work without service credentials. Full production builds still need the existing app's environment variables, including `ENCRYPTION_KEY` because the existing encryption module reads it during import.
+
+The next implementation phase is durable company/property ownership, scoped admin membership and RLS, real content publication, verified custom-domain mapping, and company-scoped reservation verification. Do not use this UI iteration as a tenant-isolation boundary.
+
+Apartment and neighbourhood image assets in `public/images/` were extracted from the supplied Template HTML snapshots. Other provider names, addresses, and prices in the design workspace are illustrative sample content.

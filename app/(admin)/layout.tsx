@@ -1,12 +1,13 @@
 import { AdminSidebar } from '@/components/admin/sidebar'
-
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="admin-shell">
       <AdminSidebar />
-      <main className="flex-1 overflow-auto">
-        {children}
-      </main>
+      <main className="admin-main">{children}</main>
     </div>
   )
 }

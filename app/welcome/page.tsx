@@ -1,10 +1,28 @@
 import { createClient } from '@/lib/supabase/server'
 import WelcomeWizard from './welcome-wizard'
+import { WelcomeFrame } from '@/components/workspace/welcome-frame'
 
-export default async function WelcomePage() {
+export default async function WelcomePage({
+  searchParams,
+}: {
+  searchParams: { company?: string; apartment?: string }
+}) {
+  if (
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  ) {
+    return (
+      <WelcomeFrame
+        companySlug={searchParams.company}
+        apartmentSlug={searchParams.apartment}
+      />
+    )
+  }
   // Pass existing session if the guest is already logged in — wizard can skip account step
   const supabase = createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
 
   let existingProfile: {
     firstName: string | null
@@ -18,22 +36,24 @@ export default async function WelcomePage() {
   } | null = null
 
   if (user) {
-    const { data: guest } = await supabase
+    const { data: guest } = (await supabase
       .from('guests')
-      .select('first_name, last_name, phone, address_street, address_city, address_postal_code, address_country, id_type')
+      .select(
+        'first_name, last_name, phone, address_street, address_city, address_postal_code, address_country, id_type',
+      )
       .eq('id', user.id)
-      .single() as unknown as {
-        data: {
-          first_name: string | null
-          last_name: string | null
-          phone: string | null
-          address_street: string | null
-          address_city: string | null
-          address_postal_code: string | null
-          address_country: string | null
-          id_type: string | null
-        } | null
-      }
+      .single()) as unknown as {
+      data: {
+        first_name: string | null
+        last_name: string | null
+        phone: string | null
+        address_street: string | null
+        address_city: string | null
+        address_postal_code: string | null
+        address_country: string | null
+        id_type: string | null
+      } | null
+    }
 
     if (guest) {
       existingProfile = {
@@ -50,9 +70,11 @@ export default async function WelcomePage() {
   }
 
   return (
-    <WelcomeWizard
-      isLoggedIn={!!user}
-      existingProfile={existingProfile}
-    />
+    <WelcomeFrame
+      companySlug={searchParams.company}
+      apartmentSlug={searchParams.apartment}
+    >
+      <WelcomeWizard isLoggedIn={!!user} existingProfile={existingProfile} />
+    </WelcomeFrame>
   )
 }

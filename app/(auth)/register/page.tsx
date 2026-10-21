@@ -1,137 +1,145 @@
 'use client'
-
+import Link from 'next/link'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-
+import { Brand, Icon } from '@/components/workspace/icon'
 export default function RegisterPage() {
   const router = useRouter()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-
-  const supabase = createClient()
-
-  async function handleRegister(e: React.FormEvent) {
+  async function register(e: React.FormEvent) {
     e.preventDefault()
-    setError(null)
-
+    setError('')
     if (password !== confirmPassword) {
       setError('Passwords do not match')
       return
     }
-
     if (password.length < 8) {
       setError('Password must be at least 8 characters')
       return
     }
-
-    setLoading(true)
-
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=/profile`,
-      },
-    })
-
-    if (error) {
-      setError(error.message)
-      setLoading(false)
+    if (
+      !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+      !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    ) {
+      setError(
+        'Account creation needs a connected Supabase project. You can explore the design workspace below.',
+      )
       return
     }
-
-    router.push('/profile')
-    router.refresh()
+    setLoading(true)
+    try {
+      const { error } = await createClient().auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: `${location.origin}/auth/callback?next=/profile`,
+        },
+      })
+      if (error) {
+        setError(error.message)
+        return
+      }
+      router.push('/profile')
+      router.refresh()
+    } catch {
+      setError('We could not connect. Please try again.')
+    } finally {
+      setLoading(false)
+    }
   }
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8">
+    <div className="login-page">
+      <div className="login-photo">
+        <img
+          src="/images/apartment-1.webp"
+          alt="A place to make yourself at home"
+        />
+        <Link href="/">
+          <Brand light />
+        </Link>
         <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            Create your account
-          </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
-            Already have an account?{' '}
-            <a href="/login" className="font-medium text-indigo-600 hover:text-indigo-500">
-              Sign in
-            </a>
-          </p>
+          <p className="eyebrow">A MORE PERSONAL WAY TO STAY.</p>
+          <h1>
+            Make yourself
+            <br />
+            at home.
+          </h1>
+          <p>Your reservations, your details, a simpler arrival.</p>
         </div>
-
-        {error && (
-          <div className="rounded-md bg-red-50 p-4">
-            <p className="text-sm text-red-800">{error}</p>
-          </div>
-        )}
-
-        <form className="mt-8 space-y-6" onSubmit={handleRegister}>
-          <div className="rounded-md shadow-sm -space-y-px">
-            <div>
-              <label htmlFor="email" className="sr-only">
-                Email address
-              </label>
+        <span>Thoughtful hospitality. Beautifully connected.</span>
+      </div>
+      <main>
+        <div className="login-form-wrap">
+          <p className="eyebrow">YOUR STAY STARTS HERE</p>
+          <h2>A little closer to your next stay.</h2>
+          <p>Create your account to keep your travel details together.</p>
+          <form className="entity-form" onSubmit={register}>
+            <label>
+              Email address
               <input
-                id="email"
-                name="email"
                 type="email"
                 autoComplete="email"
                 required
+                placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Email address"
               />
-            </div>
-            <div>
-              <label htmlFor="password" className="sr-only">
-                Password
-              </label>
+            </label>
+            <label>
+              Password
               <input
-                id="password"
-                name="password"
                 type="password"
                 autoComplete="new-password"
                 required
+                minLength={8}
+                placeholder="At least 8 characters"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Password (min. 8 characters)"
               />
-            </div>
-            <div>
-              <label htmlFor="confirm-password" className="sr-only">
-                Confirm password
-              </label>
+            </label>
+            <label>
+              Confirm password
               <input
-                id="confirm-password"
-                name="confirm-password"
                 type="password"
                 autoComplete="new-password"
                 required
+                minLength={8}
+                placeholder="Your password again"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Confirm password"
               />
-            </div>
-          </div>
-
-          <div>
+            </label>
+            {error && (
+              <p role="alert" className="form-error">
+                {error}
+              </p>
+            )}
             <button
+              className="button button-primary"
               type="submit"
               disabled={loading}
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {loading ? 'Creating account...' : 'Create account'}
+              {loading ? 'Creating account…' : 'Create account'}
+              <Icon name="arrow" size={17} />
             </button>
-          </div>
-        </form>
-      </div>
+          </form>
+          <p className="login-register">
+            Already have an account? <Link href="/login">Sign in</Link>
+          </p>
+          <Link className="login-explore" href="/">
+            Explore the design workspace <Icon name="arrow" size={15} />
+          </Link>
+        </div>
+        <footer>
+          <Brand />
+          <span>Made for a better welcome.</span>
+        </footer>
+      </main>
     </div>
   )
 }
