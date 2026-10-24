@@ -120,33 +120,33 @@ export default function ProfilePage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-500">Loading profile...</p>
+        <p className="text-stone">Loading profile...</p>
       </div>
     )
   }
 
   return (
     <div className="px-6 py-8 max-w-3xl">
-      <h1 className="text-2xl font-bold text-slate-900 mb-8">My Profile</h1>
+      <h1 className="text-2xl font-bold text-ink mb-8">My Profile</h1>
       <div>
         {error && (
-          <div className="mb-6 rounded-md bg-red-50 p-4">
-            <p className="text-sm text-red-800">{error}</p>
+          <div className="mb-6 rounded-lg bg-danger-wash p-4">
+            <p className="text-sm text-danger">{error}</p>
           </div>
         )}
         {success && (
-          <div className="mb-6 rounded-md bg-green-50 p-4">
-            <p className="text-sm text-green-800">Profile saved successfully.</p>
+          <div className="mb-6 rounded-lg bg-green-50 p-4">
+            <p className="text-sm text-positive">Profile saved successfully.</p>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-8">
           {/* Personal Information */}
-          <div className="bg-white shadow rounded-lg p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Personal Information</h2>
+          <div className="card p-6">
+            <h2 className="text-lg font-semibold text-ink mb-4">Personal Information</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="first_name" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="first_name" className="block text-sm font-medium text-ink-soft">
                   First name
                 </label>
                 <input
@@ -155,11 +155,11 @@ export default function ProfilePage() {
                   name="first_name"
                   value={form.first_name}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 sm:text-sm border px-3 py-2"
+                  className="mt-1 block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
                 />
               </div>
               <div>
-                <label htmlFor="last_name" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="last_name" className="block text-sm font-medium text-ink-soft">
                   Last name
                 </label>
                 <input
@@ -168,11 +168,11 @@ export default function ProfilePage() {
                   name="last_name"
                   value={form.last_name}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 sm:text-sm border px-3 py-2"
+                  className="mt-1 block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
                 />
               </div>
               <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="phone" className="block text-sm font-medium text-ink-soft">
                   Phone number
                 </label>
                 <input
@@ -181,12 +181,12 @@ export default function ProfilePage() {
                   name="phone"
                   value={form.phone}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 sm:text-sm border px-3 py-2"
+                  className="mt-1 block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
                   placeholder="+421..."
                 />
               </div>
               <div>
-                <label htmlFor="country_of_residence" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="country_of_residence" className="block text-sm font-medium text-ink-soft">
                   Country of residence
                 </label>
                 <input
@@ -195,18 +195,18 @@ export default function ProfilePage() {
                   name="country_of_residence"
                   value={form.country_of_residence}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 sm:text-sm border px-3 py-2"
+                  className="mt-1 block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
                 />
               </div>
             </div>
           </div>
 
           {/* Address */}
-          <div className="bg-white shadow rounded-lg p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Address</h2>
+          <div className="card p-6">
+            <h2 className="text-lg font-semibold text-ink mb-4">Address</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label htmlFor="address_street" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="address_street" className="block text-sm font-medium text-ink-soft">
                   Street address
                 </label>
                 <input
@@ -215,11 +215,11 @@ export default function ProfilePage() {
                   name="address_street"
                   value={form.address_street}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 sm:text-sm border px-3 py-2"
+                  className="mt-1 block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
                 />
               </div>
               <div>
-                <label htmlFor="address_city" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="address_city" className="block text-sm font-medium text-ink-soft">
                   City
                 </label>
                 <input
@@ -228,11 +228,11 @@ export default function ProfilePage() {
                   name="address_city"
                   value={form.address_city}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 sm:text-sm border px-3 py-2"
+                  className="mt-1 block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
                 />
               </div>
               <div>
-                <label htmlFor="address_postal_code" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="address_postal_code" className="block text-sm font-medium text-ink-soft">
                   Postal code
                 </label>
                 <input
@@ -241,11 +241,11 @@ export default function ProfilePage() {
                   name="address_postal_code"
                   value={form.address_postal_code}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 sm:text-sm border px-3 py-2"
+                  className="mt-1 block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
                 />
               </div>
               <div>
-                <label htmlFor="address_country" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="address_country" className="block text-sm font-medium text-ink-soft">
                   Country
                 </label>
                 <input
@@ -254,21 +254,21 @@ export default function ProfilePage() {
                   name="address_country"
                   value={form.address_country}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 sm:text-sm border px-3 py-2"
+                  className="mt-1 block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
                 />
               </div>
             </div>
           </div>
 
           {/* Identity Document */}
-          <div className="bg-white shadow rounded-lg p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Identity Document</h2>
-            <p className="text-sm text-gray-500 mb-4">
+          <div className="card p-6">
+            <h2 className="text-lg font-semibold text-ink mb-4">Identity Document</h2>
+            <p className="text-sm text-stone mb-4">
               Required for check-in registration. Your ID number is encrypted and stored securely.
             </p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="id_type" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="id_type" className="block text-sm font-medium text-ink-soft">
                   Document type
                 </label>
                 <select
@@ -276,7 +276,7 @@ export default function ProfilePage() {
                   name="id_type"
                   value={form.id_type}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 sm:text-sm border px-3 py-2"
+                  className="mt-1 block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
                 >
                   <option value="">Select type</option>
                   <option value="passport">Passport</option>
@@ -284,7 +284,7 @@ export default function ProfilePage() {
                 </select>
               </div>
               <div>
-                <label htmlFor="id_number" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="id_number" className="block text-sm font-medium text-ink-soft">
                   Document number
                   {hasIdEncrypted && (
                     <span className="ml-2 text-xs text-green-600">(saved — enter new to update)</span>
@@ -297,21 +297,21 @@ export default function ProfilePage() {
                   value={form.id_number}
                   onChange={handleChange}
                   placeholder={hasIdEncrypted ? '••••••••' : 'Enter document number'}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 sm:text-sm border px-3 py-2"
+                  className="mt-1 block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
                 />
               </div>
             </div>
           </div>
 
           {/* Billing Information */}
-          <div className="bg-white shadow rounded-lg p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Billing Information</h2>
-            <p className="text-sm text-gray-500 mb-4">
+          <div className="card p-6">
+            <h2 className="text-lg font-semibold text-ink mb-4">Billing Information</h2>
+            <p className="text-sm text-stone mb-4">
               Optional. Required if you need a VAT invoice.
             </p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="billing_name" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="billing_name" className="block text-sm font-medium text-ink-soft">
                   Billing name / Company
                 </label>
                 <input
@@ -320,11 +320,11 @@ export default function ProfilePage() {
                   name="billing_name"
                   value={form.billing_name}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 sm:text-sm border px-3 py-2"
+                  className="mt-1 block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
                 />
               </div>
               <div>
-                <label htmlFor="billing_vat_number" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="billing_vat_number" className="block text-sm font-medium text-ink-soft">
                   VAT number
                 </label>
                 <input
@@ -333,13 +333,13 @@ export default function ProfilePage() {
                   name="billing_vat_number"
                   value={form.billing_vat_number}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 sm:text-sm border px-3 py-2"
+                  className="mt-1 block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
                   placeholder="SK1234567890"
                 />
               </div>
               <div>
-                <label htmlFor="billing_company_id" className="block text-sm font-medium text-gray-700">
-                  Company ID <span className="text-gray-400 font-normal">(IČO, optional)</span>
+                <label htmlFor="billing_company_id" className="block text-sm font-medium text-ink-soft">
+                  Company ID <span className="text-stone-light font-normal">(IČO, optional)</span>
                 </label>
                 <input
                   type="text"
@@ -347,12 +347,12 @@ export default function ProfilePage() {
                   name="billing_company_id"
                   value={form.billing_company_id}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 sm:text-sm border px-3 py-2"
+                  className="mt-1 block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
                   placeholder="12345678"
                 />
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="billing_address" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="billing_address" className="block text-sm font-medium text-ink-soft">
                   Billing address
                 </label>
                 <input
@@ -361,15 +361,15 @@ export default function ProfilePage() {
                   name="billing_address"
                   value={form.billing_address}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 sm:text-sm border px-3 py-2"
+                  className="mt-1 block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
                 />
               </div>
             </div>
           </div>
 
           {/* GDPR Consent */}
-          <div className="bg-white shadow rounded-lg p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Data Processing Consent</h2>
+          <div className="card p-6">
+            <h2 className="text-lg font-semibold text-ink mb-4">Data Processing Consent</h2>
             <div className="flex items-start">
               <div className="flex items-center h-5">
                 <input
@@ -378,14 +378,14 @@ export default function ProfilePage() {
                   type="checkbox"
                   checked={form.gdpr_consent}
                   onChange={handleChange}
-                  className="focus:ring-sky-500 h-4 w-4 text-sky-600 border-gray-300 rounded"
+                  className="focus:ring-tan/40 h-4 w-4 text-tan-deep border-line-strong rounded"
                 />
               </div>
               <div className="ml-3 text-sm">
-                <label htmlFor="gdpr_consent" className="font-medium text-gray-700">
+                <label htmlFor="gdpr_consent" className="font-medium text-ink-soft">
                   I consent to the processing of my personal data
                 </label>
-                <p className="text-gray-500 mt-1">
+                <p className="text-stone mt-1">
                   Your data is processed in accordance with GDPR and Slovak law. It is used solely
                   for managing your accommodation and legal compliance requirements (e.g., police
                   registration, city tax). You may request deletion at any time.
@@ -398,7 +398,7 @@ export default function ProfilePage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex justify-center py-2 px-6 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-sky-600 hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-primary"
             >
               {saving ? 'Saving...' : 'Save profile'}
             </button>

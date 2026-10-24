@@ -1,10 +1,11 @@
 import { createClient } from '@/lib/supabase/server'
+import { getDictionary } from '@/lib/i18n'
 import WelcomeWizard from './welcome-wizard'
 
 export default async function WelcomePage() {
-  // Pass existing session if the guest is already logged in — wizard can skip account step
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
+  const { dict, locale } = getDictionary()
 
   let existingProfile: {
     firstName: string | null
@@ -53,6 +54,8 @@ export default async function WelcomePage() {
     <WelcomeWizard
       isLoggedIn={!!user}
       existingProfile={existingProfile}
+      dict={dict}
+      locale={locale}
     />
   )
 }

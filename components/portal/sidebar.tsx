@@ -3,10 +3,17 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import { LangSwitcher } from '@/components/lang-switcher'
+import type { Dictionary, Locale } from '@/lib/i18n/client'
+import type { CompanyBranding } from '@/lib/branding/types'
+import { CompanyLogo } from '@/components/brand/company-logo'
+import { Wordmark } from '@/components/brand/wordmark'
 
-const NAV_ITEMS = [
+type Nav = Dictionary['nav']
+
+const NAV_HREFS = [
   {
-    label: 'Reservations',
+    key: 'reservations' as const,
     href: '/dashboard',
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -15,7 +22,7 @@ const NAV_ITEMS = [
     ),
   },
   {
-    label: 'Invoices',
+    key: 'invoices' as const,
     href: '/invoices',
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -24,7 +31,7 @@ const NAV_ITEMS = [
     ),
   },
   {
-    label: 'Guests',
+    key: 'guests' as const,
     href: '/guests',
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -33,7 +40,7 @@ const NAV_ITEMS = [
     ),
   },
   {
-    label: 'Profile',
+    key: 'profile' as const,
     href: '/profile',
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -42,7 +49,7 @@ const NAV_ITEMS = [
     ),
   },
   {
-    label: 'Claim Booking',
+    key: 'claimBooking' as const,
     href: '/claim',
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -52,9 +59,12 @@ const NAV_ITEMS = [
   },
 ]
 
-const propertyName = process.env.NEXT_PUBLIC_PROPERTY_NAME ?? 'Guest Portal'
-
-export function Sidebar({ guestName }: { guestName: string | null }) {
+export function Sidebar({ guestName, nav, locale, company }: {
+  guestName: string | null
+  nav: Nav
+  locale: Locale
+  company: CompanyBranding
+}) {
   const pathname = usePathname()
   const router = useRouter()
   const supabase = createClient()
@@ -65,31 +75,29 @@ export function Sidebar({ guestName }: { guestName: string | null }) {
   }
 
   return (
-    <aside className="flex flex-col w-64 min-h-screen bg-slate-900 text-white">
-      {/* Logo */}
-      <div className="flex items-center gap-3 px-6 py-6 border-b border-slate-700">
-        <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-sky-500 shrink-0">
-          <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </div>
-        <div className="min-w-0">
-          <p className="font-semibold text-white leading-tight truncate">CheckIn</p>
-          <p className="text-xs text-slate-400 leading-tight truncate">{propertyName}</p>
+    <aside className="flex flex-col w-64 min-h-screen bg-paper border-r border-line text-ink">
+      {/* Company logo + product wordmark */}
+      <div className="px-6 pt-6 pb-5 border-b border-line">
+        <Link href="/dashboard" className="block" aria-label={company.name}>
+          <CompanyLogo company={company} height={32} textClassName="text-xl block" />
+        </Link>
+        <div className="mt-3 flex items-center gap-2">
+          <Wordmark size="sm" />
+          <span className="eyebrow">guest portal</span>
         </div>
       </div>
 
       {/* Guest greeting */}
       {guestName && (
-        <div className="px-6 py-3 border-b border-slate-700/50">
-          <p className="text-xs text-slate-400">Welcome back,</p>
-          <p className="text-sm font-medium text-white truncate">{guestName}</p>
+        <div className="px-6 py-3 border-b border-line bg-cream-soft/60">
+          <p className="text-xs text-stone">{nav.welcomeBack}</p>
+          <p className="text-sm font-medium text-ink truncate">{guestName}</p>
         </div>
       )}
 
       {/* Navigation */}
       <nav className="flex-1 px-3 py-4 space-y-0.5">
-        {NAV_ITEMS.map((item) => {
+        {NAV_HREFS.map((item) => {
           const isActive =
             pathname === item.href ||
             (item.href !== '/dashboard' && pathname.startsWith(item.href))
@@ -97,30 +105,33 @@ export function Sidebar({ guestName }: { guestName: string | null }) {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors duration-200 ${
                 isActive
-                  ? 'bg-sky-600 text-white'
-                  : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                  ? 'bg-ink text-white'
+                  : 'text-ink-soft hover:bg-paper-sunken hover:text-ink'
               }`}
             >
               {item.icon}
-              {item.label}
+              {nav[item.key]}
             </Link>
           )
         })}
       </nav>
 
-      {/* Sign out */}
-      <div className="px-3 py-4 border-t border-slate-700">
+      {/* Sign out + language switcher */}
+      <div className="px-3 py-4 border-t border-line space-y-1">
         <button
           onClick={handleSignOut}
-          className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+          className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-ink-soft hover:bg-paper-sunken hover:text-ink transition-colors"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
           </svg>
-          Sign out
+          {nav.signOut}
         </button>
+        <div className="flex justify-end px-3 pt-1">
+          <LangSwitcher locale={locale} className="text-xs font-semibold tracking-wide text-stone hover:text-ink transition-colors px-2.5 py-1 rounded-pill border border-line-strong hover:border-ink" />
+        </div>
       </div>
     </aside>
   )

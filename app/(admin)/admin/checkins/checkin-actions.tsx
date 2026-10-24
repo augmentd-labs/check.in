@@ -51,7 +51,7 @@ export default function CheckinActions({ reservationId }: { reservationId: strin
           onChange={(e) => setRejectReason(e.target.value)}
           placeholder="Reason for rejection (sent to guest)"
           rows={2}
-          className="w-full text-sm rounded border border-gray-300 px-2 py-1 focus:outline-none focus:ring-1 focus:ring-violet-500"
+          className="w-full text-sm rounded border border-line-strong px-2 py-1 focus:outline-none focus:ring-1 focus:ring-tan/40"
           required
         />
         {error && <p className="text-xs text-red-600">{error}</p>}
@@ -59,7 +59,7 @@ export default function CheckinActions({ reservationId }: { reservationId: strin
           <button
             type="button"
             onClick={() => setShowRejectForm(false)}
-            className="text-xs text-gray-500 hover:text-gray-700 px-2 py-1"
+            className="text-xs text-stone hover:text-ink px-2 py-1"
           >
             Cancel
           </button>
@@ -81,7 +81,7 @@ export default function CheckinActions({ reservationId }: { reservationId: strin
       <button
         onClick={() => setShowRejectForm(true)}
         disabled={!!loading}
-        className="px-3 py-1.5 text-xs font-medium text-red-700 border border-red-300 rounded-lg hover:bg-red-50 disabled:opacity-50"
+        className="px-3 py-1.5 text-xs font-medium text-danger border border-red-300 rounded-lg hover:bg-danger-wash disabled:opacity-50"
       >
         Reject
       </button>

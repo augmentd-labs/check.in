@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { format } from 'date-fns'
+import type { Dictionary, Locale } from '@/lib/i18n/client'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -47,29 +48,30 @@ interface ExistingProfile {
   idType: string | null
 }
 
+type W = Dictionary['welcome']
+
 // ─── Shared UI helpers ────────────────────────────────────────────────────────
 
 const STEPS: Step[] = ['find', 'verify', 'account', 'details', 'guests', 'review']
-const STEP_LABELS = ['Booking', 'Identity', 'Account', 'Your details', 'Guests', 'Review']
 
-function StepIndicator({ current }: { current: Step }) {
+function StepIndicator({ current, steps }: { current: Step; steps: string[] }) {
   const idx = STEPS.indexOf(current)
   if (idx === -1) return null
   return (
-    <div className="flex items-center gap-1 mb-8 overflow-x-auto pb-1">
-      {STEP_LABELS.map((label, i) => (
+    <div className="flex items-center gap-1 mb-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-1">
+      {steps.map((label, i) => (
         <div key={label} className="flex items-center gap-1 shrink-0">
           <div className={`flex items-center justify-center w-7 h-7 rounded-full text-xs font-semibold ${
-            i < idx ? 'bg-sky-600 text-white' :
-            i === idx ? 'bg-sky-600 text-white ring-2 ring-sky-200' :
-            'bg-gray-200 text-gray-500'
+            i < idx ? 'bg-ink text-white' :
+            i === idx ? 'bg-ink text-white ring-2 ring-tan/30' :
+            'bg-line text-stone'
           }`}>
             {i < idx
               ? <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
               : i + 1}
           </div>
-          <span className={`text-xs hidden sm:block whitespace-nowrap ${i === idx ? 'text-sky-700 font-medium' : 'text-gray-400'}`}>{label}</span>
-          {i < STEP_LABELS.length - 1 && <div className="w-4 h-px bg-gray-200 mx-0.5" />}
+          <span className={`text-xs hidden sm:block whitespace-nowrap ${i === idx ? 'text-tan-deep font-medium' : 'text-stone-light'}`}>{label}</span>
+          {i < steps.length - 1 && <div className="w-4 h-px bg-line mx-0.5" />}
         </div>
       ))}
     </div>
@@ -78,7 +80,7 @@ function StepIndicator({ current }: { current: Step }) {
 
 function ErrorBox({ message }: { message: string }) {
   return (
-    <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+    <div className="mb-4 rounded-lg bg-danger-wash border border-danger/30 px-4 py-3 text-sm text-danger">
       {message}
     </div>
   )
@@ -91,15 +93,15 @@ function InputField({ label, id, type = 'text', value, onChange, required, place
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-gray-700 mb-1">
+      <label htmlFor={id} className="block text-sm font-medium text-ink-soft mb-1">
         {label}{required && <span className="text-red-500 ml-0.5">*</span>}
       </label>
       <input
         id={id} type={type} value={value} onChange={(e) => onChange(e.target.value)}
         required={required} placeholder={placeholder} autoComplete={autoComplete}
-        className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+        className="w-full rounded-lg border border-line-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-tan/40 focus:border-tan"
       />
-      {hint && <p className="mt-1 text-xs text-gray-400">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-stone-light">{hint}</p>}
     </div>
   )
 }
@@ -110,12 +112,12 @@ function SelectField({ label, id, value, onChange, required, children }: {
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-gray-700 mb-1">
+      <label htmlFor={id} className="block text-sm font-medium text-ink-soft mb-1">
         {label}{required && <span className="text-red-500 ml-0.5">*</span>}
       </label>
       <select
         id={id} value={value} onChange={(e) => onChange(e.target.value)} required={required}
-        className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white"
+        className="w-full rounded-lg border border-line-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-tan/40 focus:border-tan bg-white"
       >
         {children}
       </select>
@@ -123,15 +125,17 @@ function SelectField({ label, id, value, onChange, required, children }: {
   )
 }
 
-function ReservationBanner({ res }: { res: VerifiedReservation }) {
+function ReservationBanner({ res, w }: { res: VerifiedReservation; w: W }) {
+  const adultLabel = res.adults !== 1 ? w.adults : w.adult
+  const childLabel = res.children !== 1 ? w.children : w.child
   return (
-    <div className="bg-sky-50 border border-sky-200 rounded-lg px-4 py-3 mb-6 text-sm">
-      <p className="font-semibold text-sky-900">{res.propertyName ?? 'Your accommodation'}</p>
-      {res.propertyCity && <p className="text-sky-700 text-xs">{res.propertyCity}</p>}
-      <p className="text-sky-700 mt-1">
+    <div className="bg-tan-wash border border-tan/40 rounded-lg px-4 py-3 mb-6 text-sm">
+      <p className="font-semibold text-ink">{res.propertyName ?? w.yourAccommodation}</p>
+      {res.propertyCity && <p className="text-tan-deep text-xs">{res.propertyCity}</p>}
+      <p className="text-tan-deep mt-1">
         {format(new Date(res.checkIn), 'dd MMM yyyy')} &rarr; {format(new Date(res.checkOut), 'dd MMM yyyy')}
-        &nbsp;&middot;&nbsp;{res.adults} adult{res.adults !== 1 ? 's' : ''}
-        {res.children > 0 ? `, ${res.children} child${res.children !== 1 ? 'ren' : ''}` : ''}
+        &nbsp;&middot;&nbsp;{res.adults} {adultLabel}
+        {res.children > 0 ? `, ${res.children} ${childLabel}` : ''}
       </p>
     </div>
   )
@@ -139,7 +143,7 @@ function ReservationBanner({ res }: { res: VerifiedReservation }) {
 
 // ─── Step 1: Find booking ─────────────────────────────────────────────────────
 
-function FindStep({ onFound }: { onFound: (bookingNumber: string) => void }) {
+function FindStep({ w, onFound }: { w: W; onFound: (bookingNumber: string) => void }) {
   const [bookingNumber, setBookingNumber] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -148,10 +152,8 @@ function FindStep({ onFound }: { onFound: (bookingNumber: string) => void }) {
     e.preventDefault()
     setLoading(true)
     setError(null)
-
-    // Light pre-check: just confirm it's not empty, actual DB check happens in verify step
     if (!bookingNumber.trim()) {
-      setError('Please enter your booking number.')
+      setError(w.find.emptyError)
       setLoading(false)
       return
     }
@@ -161,22 +163,20 @@ function FindStep({ onFound }: { onFound: (bookingNumber: string) => void }) {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold text-gray-900 mb-1">Welcome</h2>
-      <p className="text-sm text-gray-500 mb-6">
-        Enter your booking number to start your online check-in.
-        You&apos;ll find it in your Booking.com confirmation email.
-      </p>
+      <h2 className="text-xl font-semibold text-ink mb-1">{w.find.title}</h2>
+      <p className="text-sm text-stone mb-1">{w.find.description}</p>
+      <p className="text-sm text-stone-light mb-6">{w.find.hint}</p>
       {error && <ErrorBox message={error} />}
       <form onSubmit={handleSubmit} className="space-y-4">
         <InputField
-          label="Booking number" id="bookingNumber" value={bookingNumber}
-          onChange={setBookingNumber} required placeholder="e.g. 3456789012"
+          label={w.find.bookingNumberLabel} id="bookingNumber" value={bookingNumber}
+          onChange={setBookingNumber} required placeholder={w.find.placeholder}
           autoComplete="off"
         />
         <button type="submit" disabled={loading}
-          className="w-full py-2.5 px-4 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium disabled:opacity-50 transition-colors"
+          className="btn-primary w-full"
         >
-          {loading ? 'Looking up…' : 'Continue'}
+          {loading ? w.find.lookingUp : w.find.continue}
         </button>
       </form>
     </div>
@@ -185,11 +185,8 @@ function FindStep({ onFound }: { onFound: (bookingNumber: string) => void }) {
 
 // ─── Step 2: Verify identity ──────────────────────────────────────────────────
 
-function VerifyStep({
-  bookingNumber,
-  onVerified,
-  onBack,
-}: {
+function VerifyStep({ w, bookingNumber, onVerified, onBack }: {
+  w: W
   bookingNumber: string
   onVerified: (res: VerifiedReservation) => void
   onBack: () => void
@@ -219,11 +216,11 @@ function VerifyStep({
     if (!res.ok) {
       const body = await res.json().catch(() => ({})) as { error?: string }
       if (body.error === 'already_checked_in') {
-        setError('This booking is already checked in. Log in to your account to view your stay details.')
+        setError(w.verify.alreadyCheckedIn)
       } else if (body.error === 'already_submitted') {
-        setError('Your check-in is already submitted and under review.')
+        setError(w.verify.alreadySubmitted)
       } else {
-        setError(body.error ?? 'Verification failed. Please check your details and try again.')
+        setError(body.error ?? w.verify.verificationFailed)
       }
       return
     }
@@ -234,35 +231,33 @@ function VerifyStep({
 
   return (
     <div>
-      <h2 className="text-xl font-semibold text-gray-900 mb-1">Confirm your identity</h2>
-      <p className="text-sm text-gray-500 mb-2">
-        Booking <span className="font-mono font-medium text-gray-700">{bookingNumber}</span>
+      <h2 className="text-xl font-semibold text-ink mb-1">{w.verify.title}</h2>
+      <p className="text-sm text-stone mb-2">
+        {w.verify.bookingPrefix} <span className="font-mono font-medium text-ink-soft">{bookingNumber}</span>
       </p>
-      <p className="text-sm text-gray-500 mb-6">
-        Please enter the name used when booking and a phone number we can reach you on.
-      </p>
+      <p className="text-sm text-stone mb-6">{w.verify.description}</p>
       {error && <ErrorBox message={error} />}
       <form onSubmit={handleSubmit} className="space-y-4">
         <InputField
-          label="Last name (as on booking)" id="lastName" value={lastName}
+          label={w.verify.lastNameLabel} id="lastName" value={lastName}
           onChange={setLastName} required autoComplete="family-name"
-          placeholder="As it appears on your Booking.com confirmation"
+          placeholder={w.verify.lastNamePlaceholder}
         />
         <InputField
-          label="Phone number" id="phone" type="tel" value={phone}
+          label={w.verify.phoneLabel} id="phone" type="tel" value={phone}
           onChange={setPhone} required autoComplete="tel"
-          placeholder="+421 901 234 567"
-          hint="We use this to send you access codes. Include your country code."
+          placeholder={w.verify.phonePlaceholder}
+          hint={w.verify.phoneHint}
         />
         <button type="submit" disabled={loading}
-          className="w-full py-2.5 px-4 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium disabled:opacity-50 transition-colors"
+          className="btn-primary w-full"
         >
-          {loading ? 'Verifying…' : 'Verify & continue'}
+          {loading ? w.verify.verifying : w.verify.verifyButton}
         </button>
         <button type="button" onClick={onBack}
-          className="w-full py-2 text-sm text-gray-500 hover:text-gray-700"
+          className="w-full py-2 text-sm text-stone hover:text-ink"
         >
-          &larr; Different booking number
+          {w.verify.backButton}
         </button>
       </form>
     </div>
@@ -271,10 +266,8 @@ function VerifyStep({
 
 // ─── Step 3: Account ──────────────────────────────────────────────────────────
 
-function AccountStep({
-  reservation,
-  onDone,
-}: {
+function AccountStep({ w, reservation, onDone }: {
+  w: W
   reservation: VerifiedReservation
   onDone: () => void
 }) {
@@ -315,39 +308,39 @@ function AccountStep({
     onDone()
   }
 
+  const a = w.account
   return (
     <div>
-      <ReservationBanner res={reservation} />
-      <h2 className="text-xl font-semibold text-gray-900 mb-1">
-        {mode === 'register' ? 'Create your account' : 'Sign in'}
+      <ReservationBanner res={reservation} w={w} />
+      <h2 className="text-xl font-semibold text-ink mb-1">
+        {mode === 'register' ? a.registerTitle : a.loginTitle}
       </h2>
-      <p className="text-sm text-gray-500 mb-6">
-        {mode === 'register'
-          ? 'Your account lets you access stay details, access codes, and invoices at any time.'
-          : 'Your booking will be linked to your existing account automatically.'}
+      <p className="text-sm text-stone mb-6">
+        {mode === 'register' ? a.registerDescription : a.loginDescription}
       </p>
       {error && <ErrorBox message={error} />}
       <form onSubmit={mode === 'register' ? handleRegister : handleLogin} className="space-y-4">
-        <InputField label="Email address" id="email" type="email" value={email}
+        <InputField label={a.emailLabel} id="email" type="email" value={email}
           onChange={setEmail} required autoComplete="email" />
-        <InputField label="Password" id="password" type="password" value={password}
-          onChange={setPassword} required autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
-          placeholder={mode === 'register' ? 'Minimum 6 characters' : ''} />
+        <InputField label={a.passwordLabel} id="password" type="password" value={password}
+          onChange={setPassword} required
+          autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+          placeholder={mode === 'register' ? a.passwordPlaceholder : ''} />
         <button type="submit" disabled={loading}
-          className="w-full py-2.5 px-4 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium disabled:opacity-50 transition-colors"
+          className="btn-primary w-full"
         >
           {loading
-            ? mode === 'register' ? 'Creating account…' : 'Signing in…'
-            : mode === 'register' ? 'Create account & continue' : 'Sign in & continue'}
+            ? (mode === 'register' ? a.creatingAccount : a.signingIn)
+            : (mode === 'register' ? a.registerButton : a.loginButton)}
         </button>
       </form>
-      <p className="mt-4 text-center text-sm text-gray-500">
+      <p className="mt-4 text-center text-sm text-stone">
         {mode === 'register' ? (
-          <>Already have an account?{' '}
-            <button onClick={() => setMode('login')} className="text-sky-600 hover:underline font-medium">Sign in</button></>
+          <>{a.haveAccount}{' '}
+            <button onClick={() => setMode('login')} className="text-tan-deep hover:underline font-medium">{a.signInLink}</button></>
         ) : (
-          <>No account yet?{' '}
-            <button onClick={() => setMode('register')} className="text-sky-600 hover:underline font-medium">Create one</button></>
+          <>{a.noAccount}{' '}
+            <button onClick={() => setMode('register')} className="text-tan-deep hover:underline font-medium">{a.createOne}</button></>
         )}
       </p>
     </div>
@@ -356,71 +349,71 @@ function AccountStep({
 
 // ─── Step 4: Guest details ────────────────────────────────────────────────────
 
-function DetailsStep({ form, onChange, onNext }: {
+function DetailsStep({ w, form, onChange, onNext }: {
+  w: W
   form: GuestForm
   onChange: (f: Partial<GuestForm>) => void
   onNext: () => void
 }) {
+  const d = w.details
   return (
     <div>
-      <h2 className="text-xl font-semibold text-gray-900 mb-1">Your personal details</h2>
-      <p className="text-sm text-gray-500 mb-6">
-        Required for legal guest registration. Stored encrypted and handled under GDPR.
-      </p>
+      <h2 className="text-xl font-semibold text-ink mb-1">{d.title}</h2>
+      <p className="text-sm text-stone mb-6">{d.description}</p>
       <form onSubmit={(e) => { e.preventDefault(); onNext() }} className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
-          <InputField label="First name" id="firstName" value={form.firstName}
+          <InputField label={d.firstName} id="firstName" value={form.firstName}
             onChange={(v) => onChange({ firstName: v })} required autoComplete="given-name" />
-          <InputField label="Last name" id="lastName" value={form.lastName}
+          <InputField label={d.lastName} id="lastName" value={form.lastName}
             onChange={(v) => onChange({ lastName: v })} required autoComplete="family-name" />
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <InputField label="Date of birth" id="dob" type="date" value={form.dateOfBirth}
+          <InputField label={d.dateOfBirth} id="dob" type="date" value={form.dateOfBirth}
             onChange={(v) => onChange({ dateOfBirth: v })} required autoComplete="bday" />
-          <InputField label="Nationality" id="nationality" value={form.nationality}
+          <InputField label={d.nationality} id="nationality" value={form.nationality}
             onChange={(v) => onChange({ nationality: v.toUpperCase() })} required
-            placeholder="e.g. SK, DE, US" hint="2-letter country code" />
+            placeholder={d.nationalityPlaceholder} hint={d.nationalityHint} />
         </div>
-        <InputField label="Phone number" id="phone" type="tel" value={form.phone}
+        <InputField label={d.phone} id="phone" type="tel" value={form.phone}
           onChange={(v) => onChange({ phone: v })} required autoComplete="tel" />
 
-        <div className="border-t border-gray-100 pt-4">
-          <p className="text-sm font-medium text-gray-700 mb-3">Home address</p>
+        <div className="border-t border-line pt-4">
+          <p className="text-sm font-medium text-ink-soft mb-3">{d.homeAddress}</p>
           <div className="space-y-3">
-            <InputField label="Street address" id="street" value={form.addressStreet}
+            <InputField label={d.street} id="street" value={form.addressStreet}
               onChange={(v) => onChange({ addressStreet: v })} required autoComplete="street-address" />
             <div className="grid grid-cols-3 gap-3">
               <div className="col-span-2">
-                <InputField label="City" id="city" value={form.addressCity}
+                <InputField label={d.city} id="city" value={form.addressCity}
                   onChange={(v) => onChange({ addressCity: v })} required autoComplete="address-level2" />
               </div>
-              <InputField label="Postal code" id="postal" value={form.addressPostalCode}
+              <InputField label={d.postalCode} id="postal" value={form.addressPostalCode}
                 onChange={(v) => onChange({ addressPostalCode: v })} autoComplete="postal-code" />
             </div>
-            <InputField label="Country" id="country" value={form.addressCountry}
+            <InputField label={d.country} id="country" value={form.addressCountry}
               onChange={(v) => onChange({ addressCountry: v.toUpperCase() })} required
-              placeholder="e.g. SK, DE, US" hint="2-letter country code" autoComplete="country" />
+              placeholder={d.countryPlaceholder} hint={d.countryHint} autoComplete="country" />
           </div>
         </div>
 
-        <div className="border-t border-gray-100 pt-4">
-          <p className="text-sm font-medium text-gray-700 mb-3">Identity document</p>
+        <div className="border-t border-line pt-4">
+          <p className="text-sm font-medium text-ink-soft mb-3">{d.identityDocument}</p>
           <div className="space-y-3">
-            <SelectField label="Document type" id="idType" value={form.idType}
+            <SelectField label={d.documentType} id="idType" value={form.idType}
               onChange={(v) => onChange({ idType: v as 'passport' | 'national_id' })} required>
-              <option value="passport">Passport</option>
-              <option value="national_id">National ID card</option>
+              <option value="passport">{d.passport}</option>
+              <option value="national_id">{d.nationalId}</option>
             </SelectField>
-            <InputField label="Document number" id="idNumber" value={form.idNumber}
+            <InputField label={d.documentNumber} id="idNumber" value={form.idNumber}
               onChange={(v) => onChange({ idNumber: v })} required
-              placeholder="As printed on your document" />
+              placeholder={d.documentNumberPlaceholder} />
           </div>
         </div>
 
         <button type="submit"
-          className="w-full py-2.5 px-4 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium transition-colors"
+          className="btn-primary w-full"
         >
-          Continue
+          {d.continue}
         </button>
       </form>
     </div>
@@ -429,28 +422,29 @@ function DetailsStep({ form, onChange, onNext }: {
 
 // ─── Step 5: Additional guests ────────────────────────────────────────────────
 
-function GuestsStep({ reservation, onNext }: { reservation: VerifiedReservation; onNext: () => void }) {
+function GuestsStep({ w, reservation, onNext }: { w: W; reservation: VerifiedReservation; onNext: () => void }) {
+  const g = w.guests
   const total = reservation.adults + reservation.children
   const extra = Math.max(0, total - 1)
+  const desc = (total === 1 ? g.descriptionSingular : g.descriptionPlural).replace('{total}', String(total))
+  const descExtra = (extra === 1 ? g.descriptionExtraSingular : g.descriptionExtraPlural).replace('{extra}', String(extra))
   return (
     <div>
-      <h2 className="text-xl font-semibold text-gray-900 mb-1">Additional guests</h2>
-      <p className="text-sm text-gray-500 mb-6">
-        Your booking is for {total} {total !== 1 ? 'people' : 'person'}.
-        {extra > 0
-          ? ` You can register up to ${extra} additional guest${extra !== 1 ? 's' : ''} from your account after completing check-in.`
-          : ''}
+      <h2 className="text-xl font-semibold text-ink mb-1">{g.title}</h2>
+      <p className="text-sm text-stone mb-6">
+        {desc}
+        {extra > 0 ? descExtra : ''}
       </p>
       {extra > 0 && (
-        <div className="mb-6 rounded-lg border border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-center text-sm text-gray-500">
-          <p className="font-medium text-gray-700 mb-1">Add travel companions later</p>
-          <p>Go to <span className="font-medium">My account &rarr; Guests</span> after completing check-in.</p>
+        <div className="mb-6 rounded-lg border border-dashed border-line-strong bg-paper-sunken px-4 py-6 text-center text-sm text-stone">
+          <p className="font-medium text-ink-soft mb-1">{g.addLaterTitle}</p>
+          <p>{g.addLaterHint}</p>
         </div>
       )}
       <button onClick={onNext}
-        className="w-full py-2.5 px-4 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium transition-colors"
+        className="btn-primary w-full"
       >
-        Continue to review
+        {g.continue}
       </button>
     </div>
   )
@@ -458,14 +452,13 @@ function GuestsStep({ reservation, onNext }: { reservation: VerifiedReservation;
 
 // ─── Step 6: Review + GDPR + submit ──────────────────────────────────────────
 
-function ReviewStep({
-  reservation, form,
-  onSuccess,
-}: {
+function ReviewStep({ w, reservation, form, onSuccess }: {
+  w: W
   reservation: VerifiedReservation
   form: GuestForm
   onSuccess: (autoAccepted: boolean) => void
 }) {
+  const r = w.review
   const [gdpr, setGdpr] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -499,7 +492,7 @@ function ReviewStep({
     setLoading(false)
     if (!res.ok) {
       const body = await res.json().catch(() => ({})) as { error?: string }
-      setError(body.error ?? 'Submission failed. Please try again.')
+      setError(body.error ?? r.submissionFailed)
       return
     }
     const body = await res.json() as { autoAccepted: boolean }
@@ -507,26 +500,26 @@ function ReviewStep({
   }
 
   const summaryRows: [string, string][] = [
-    ['Name', `${form.firstName} ${form.lastName}`],
-    ['Date of birth', form.dateOfBirth],
-    ['Nationality', form.nationality],
-    ['Phone', form.phone],
-    ['Address', [form.addressStreet, form.addressCity, form.addressPostalCode, form.addressCountry].filter(Boolean).join(', ')],
-    ['ID type', form.idType === 'passport' ? 'Passport' : 'National ID'],
-    ['ID number', '••••' + form.idNumber.slice(-4)],
+    [r.name, `${form.firstName} ${form.lastName}`],
+    [r.dateOfBirth, form.dateOfBirth],
+    [r.nationality, form.nationality],
+    [r.phone, form.phone],
+    [r.address, [form.addressStreet, form.addressCity, form.addressPostalCode, form.addressCountry].filter(Boolean).join(', ')],
+    [r.idType, form.idType === 'passport' ? r.idTypePassport : r.idTypeNationalId],
+    [r.idNumber, '••••' + form.idNumber.slice(-4)],
   ]
 
   return (
     <div>
-      <ReservationBanner res={reservation} />
-      <h2 className="text-xl font-semibold text-gray-900 mb-1">Review & submit</h2>
-      <p className="text-sm text-gray-500 mb-4">Please confirm your details before submitting.</p>
+      <ReservationBanner res={reservation} w={w} />
+      <h2 className="text-xl font-semibold text-ink mb-1">{r.title}</h2>
+      <p className="text-sm text-stone mb-4">{r.description}</p>
 
-      <div className="rounded-lg border border-gray-200 overflow-hidden mb-6">
+      <div className="rounded-lg border border-line overflow-hidden mb-6">
         {summaryRows.map(([label, value]) => (
-          <div key={label} className="flex py-2.5 px-4 even:bg-gray-50 text-sm">
-            <span className="w-32 text-gray-500 shrink-0">{label}</span>
-            <span className="text-gray-900 font-medium">{value}</span>
+          <div key={label} className="flex py-2.5 px-4 even:bg-paper-sunken text-sm">
+            <span className="w-32 text-stone shrink-0">{label}</span>
+            <span className="text-ink font-medium">{value}</span>
           </div>
         ))}
       </div>
@@ -536,16 +529,13 @@ function ReviewStep({
       <form onSubmit={handleSubmit} className="space-y-4">
         <label className="flex items-start gap-3 cursor-pointer">
           <input type="checkbox" checked={gdpr} onChange={(e) => setGdpr(e.target.checked)} required
-            className="mt-0.5 rounded border-gray-300 text-sky-600 focus:ring-sky-500" />
-          <span className="text-sm text-gray-600">
-            I consent to the processing of my personal data for guest registration and legal compliance (GDPR).
-            My data is stored encrypted and will not be shared with third parties except as required by law.
-          </span>
+            className="mt-0.5 rounded border-line-strong text-tan-deep focus:ring-tan/40" />
+          <span className="text-sm text-ink-soft">{r.gdprConsent}</span>
         </label>
         <button type="submit" disabled={!gdpr || loading}
-          className="w-full py-2.5 px-4 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium disabled:opacity-50 transition-colors"
+          className="btn-primary w-full"
         >
-          {loading ? 'Submitting…' : 'Submit check-in'}
+          {loading ? r.submitting : r.submit}
         </button>
       </form>
     </div>
@@ -557,11 +547,15 @@ function ReviewStep({
 export default function WelcomeWizard({
   isLoggedIn,
   existingProfile,
+  dict,
 }: {
   isLoggedIn: boolean
   existingProfile: ExistingProfile | null
+  dict: Dictionary
+  locale: Locale
 }) {
   const router = useRouter()
+  const w = dict.welcome
   const [step, setStep] = useState<Step>('find')
   const [bookingNumber, setBookingNumber] = useState('')
   const [reservation, setReservation] = useState<VerifiedReservation | null>(null)
@@ -586,31 +580,25 @@ export default function WelcomeWizard({
 
   function handleVerified(res: VerifiedReservation) {
     setReservation(res)
-    // Pre-fill phone from verification step
     updateForm({ phone: res.collectedPhone })
-    // If already logged in, skip account step
     setStep(isLoggedIn ? 'details' : 'account')
   }
 
   if (step === 'done') {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 text-center">
-        <div className="mx-auto w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mb-4">
+      <div className="card p-8 text-center">
+        <div className="mx-auto w-12 h-12 rounded-full bg-positive-wash flex items-center justify-center mb-4">
           <svg className="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h1 className="text-xl font-semibold text-gray-900 mb-2">You&apos;re checked in!</h1>
-        <p className="text-gray-500 text-sm mb-2">
-          A confirmation email is on its way with WiFi details and the house rules.
-        </p>
-        <p className="text-gray-400 text-sm mb-6">
-          Your door access code will arrive <strong>3 hours before check-in</strong>.
-        </p>
+        <h1 className="text-xl font-semibold text-ink mb-2">{w.done.title}</h1>
+        <p className="text-stone text-sm mb-2">{w.done.description}</p>
+        <p className="text-stone-light text-sm mb-6"><strong>{w.done.accessCodeNote}</strong></p>
         <button onClick={() => router.push('/dashboard')}
-          className="px-6 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium transition-colors"
+          className="btn-primary"
         >
-          Go to my bookings
+          {w.done.goToBookings}
         </button>
       </div>
     )
@@ -618,35 +606,34 @@ export default function WelcomeWizard({
 
   if (step === 'pending') {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 text-center">
+      <div className="card p-8 text-center">
         <div className="mx-auto w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center mb-4">
           <svg className="w-6 h-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
-        <h1 className="text-xl font-semibold text-gray-900 mb-2">Check-in submitted</h1>
-        <p className="text-gray-500 text-sm mb-2">
-          Your details are under review. We&apos;ll send a confirmation email once approved — usually within a few hours.
-        </p>
+        <h1 className="text-xl font-semibold text-ink mb-2">{w.pending.title}</h1>
+        <p className="text-stone text-sm mb-2">{w.pending.description}</p>
         <button onClick={() => router.push('/dashboard')}
-          className="mt-4 px-6 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium transition-colors"
+          className="btn-primary mt-4 "
         >
-          Go to my bookings
+          {w.pending.goToBookings}
         </button>
       </div>
     )
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8">
-      <StepIndicator current={step} />
+    <div className="card p-6 sm:p-8">
+      <StepIndicator current={step} steps={w.steps} />
 
       {step === 'find' && (
-        <FindStep onFound={(num) => { setBookingNumber(num); setStep('verify') }} />
+        <FindStep w={w} onFound={(num) => { setBookingNumber(num); setStep('verify') }} />
       )}
 
       {step === 'verify' && (
         <VerifyStep
+          w={w}
           bookingNumber={bookingNumber}
           onVerified={handleVerified}
           onBack={() => setStep('find')}
@@ -654,28 +641,26 @@ export default function WelcomeWizard({
       )}
 
       {step === 'account' && reservation && (
-        <AccountStep
-          reservation={reservation}
-          onDone={() => setStep('details')}
-        />
+        <AccountStep w={w} reservation={reservation} onDone={() => setStep('details')} />
       )}
 
       {step === 'details' && reservation && (
         <>
-          <ReservationBanner res={reservation} />
-          <DetailsStep form={form} onChange={updateForm} onNext={() => setStep('guests')} />
+          <ReservationBanner res={reservation} w={w} />
+          <DetailsStep w={w} form={form} onChange={updateForm} onNext={() => setStep('guests')} />
         </>
       )}
 
       {step === 'guests' && reservation && (
         <>
-          <ReservationBanner res={reservation} />
-          <GuestsStep reservation={reservation} onNext={() => setStep('review')} />
+          <ReservationBanner res={reservation} w={w} />
+          <GuestsStep w={w} reservation={reservation} onNext={() => setStep('review')} />
         </>
       )}
 
       {step === 'review' && reservation && (
         <ReviewStep
+          w={w}
           reservation={reservation}
           form={form}
           onSuccess={(autoAccepted) => setStep(autoAccepted ? 'done' : 'pending')}

@@ -67,18 +67,18 @@ export default function AdminExportsPage() {
 
   return (
     <div className="px-6 py-8 max-w-3xl">
-      <h1 className="text-2xl font-bold text-slate-900 mb-8">Compliance Exports</h1>
+      <h1 className="text-2xl font-bold text-ink mb-8">Compliance Exports</h1>
 
       {error && (
-        <div className="mb-6 rounded-md bg-red-50 p-4">
-          <p className="text-sm text-red-800">{error}</p>
+        <div className="mb-6 rounded-lg bg-danger-wash p-4">
+          <p className="text-sm text-danger">{error}</p>
         </div>
       )}
 
       <div className="space-y-6">
         {/* Export Type */}
-        <div className="bg-white shadow rounded-lg p-6">
-          <h2 className="text-base font-semibold text-gray-900 mb-4">Export type</h2>
+        <div className="card p-6">
+          <h2 className="text-base font-semibold text-ink mb-4">Export type</h2>
           <div className="grid grid-cols-3 gap-3">
             {([
               { value: 'city_tax', label: 'City Tax', desc: 'Local tax reporting' },
@@ -90,46 +90,46 @@ export default function AdminExportsPage() {
                 type="button"
                 onClick={() => setExportType(opt.value)}
                 className={`p-4 rounded-lg border-2 text-left transition-colors ${
-                  exportType === opt.value ? 'border-violet-500 bg-violet-50' : 'border-gray-200 hover:border-gray-300'
+                  exportType === opt.value ? 'border-tan bg-tan-wash' : 'border-line hover:border-line-strong'
                 }`}
               >
-                <p className="text-sm font-medium text-gray-900">{opt.label}</p>
-                <p className="text-xs text-gray-500 mt-1">{opt.desc}</p>
+                <p className="text-sm font-medium text-ink">{opt.label}</p>
+                <p className="text-xs text-stone mt-1">{opt.desc}</p>
               </button>
             ))}
           </div>
         </div>
 
         {/* Date Range */}
-        <div className="bg-white shadow rounded-lg p-6">
-          <h2 className="text-base font-semibold text-gray-900 mb-4">Date range</h2>
+        <div className="card p-6">
+          <h2 className="text-base font-semibold text-ink mb-4">Date range</h2>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="dateFrom" className="block text-sm font-medium text-gray-700 mb-1">From</label>
+              <label htmlFor="dateFrom" className="block text-sm font-medium text-ink-soft mb-1">From</label>
               <input type="date" id="dateFrom" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)}
-                className="block w-full rounded-md border-gray-300 shadow-sm focus:border-violet-500 focus:ring-violet-500 sm:text-sm border px-3 py-2" />
+                className="block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2" />
             </div>
             <div>
-              <label htmlFor="dateTo" className="block text-sm font-medium text-gray-700 mb-1">To</label>
+              <label htmlFor="dateTo" className="block text-sm font-medium text-ink-soft mb-1">To</label>
               <input type="date" id="dateTo" value={dateTo} onChange={(e) => setDateTo(e.target.value)}
-                className="block w-full rounded-md border-gray-300 shadow-sm focus:border-violet-500 focus:ring-violet-500 sm:text-sm border px-3 py-2" />
+                className="block w-full rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2" />
             </div>
           </div>
         </div>
 
         {/* Property Filter */}
-        <div className="bg-white shadow rounded-lg p-6">
-          <h2 className="text-base font-semibold text-gray-900 mb-1">Properties</h2>
-          <p className="text-sm text-gray-500 mb-4">Leave all unchecked to include all properties.</p>
+        <div className="card p-6">
+          <h2 className="text-base font-semibold text-ink mb-1">Properties</h2>
+          <p className="text-sm text-stone mb-4">Leave all unchecked to include all properties.</p>
           {properties.length === 0 ? (
-            <p className="text-sm text-gray-400">Loading...</p>
+            <p className="text-sm text-stone-light">Loading...</p>
           ) : (
             <div className="space-y-2">
               {properties.map((p) => (
                 <label key={p.id} className="flex items-center gap-3 cursor-pointer">
                   <input type="checkbox" checked={selectedPropertyIds.includes(p.id)} onChange={() => toggleProperty(p.id)}
-                    className="h-4 w-4 text-violet-600 border-gray-300 rounded focus:ring-violet-500" />
-                  <span className="text-sm text-gray-900">{p.name} <span className="text-gray-400">{p.city}</span></span>
+                    className="h-4 w-4 text-tan-deep border-line-strong rounded focus:ring-tan/40" />
+                  <span className="text-sm text-ink">{p.name} <span className="text-stone-light">{p.city}</span></span>
                 </label>
               ))}
             </div>
@@ -138,7 +138,7 @@ export default function AdminExportsPage() {
 
         <div className="flex justify-end">
           <button onClick={handleExport} disabled={loading}
-            className="inline-flex justify-center py-2.5 px-6 text-sm font-medium rounded-lg text-white bg-violet-600 hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed">
+            className="btn-primary">
             {loading ? 'Generating…' : 'Download export'}
           </button>
         </div>

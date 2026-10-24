@@ -3,6 +3,9 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import type { CompanyBranding } from '@/lib/branding/types'
+import { CompanyLogo } from '@/components/brand/company-logo'
+import { Wordmark } from '@/components/brand/wordmark'
 
 const NAV_ITEMS = [
   {
@@ -33,6 +36,15 @@ const NAV_ITEMS = [
     ),
   },
   {
+    label: 'Branding',
+    href: '/admin/company',
+    icon: (
+      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+      </svg>
+    ),
+  },
+  {
     label: 'Exports',
     href: '/admin/exports',
     icon: (
@@ -43,9 +55,7 @@ const NAV_ITEMS = [
   },
 ]
 
-const propertyName = process.env.NEXT_PUBLIC_PROPERTY_NAME ?? 'Guest Portal'
-
-export function AdminSidebar() {
+export function AdminSidebar({ company }: { company: CompanyBranding }) {
   const pathname = usePathname()
   const router = useRouter()
   const supabase = createClient()
@@ -56,32 +66,30 @@ export function AdminSidebar() {
   }
 
   return (
-    <aside className="flex flex-col w-64 min-h-screen bg-slate-900 text-white">
-      {/* Logo */}
-      <div className="flex items-center gap-3 px-6 py-6 border-b border-slate-700">
-        <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-violet-500 shrink-0">
-          <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-          </svg>
-        </div>
-        <div className="min-w-0">
-          <p className="font-semibold text-white leading-tight truncate">Admin</p>
-          <p className="text-xs text-slate-400 leading-tight truncate">{propertyName}</p>
+    <aside className="flex flex-col w-64 min-h-screen bg-ink text-white">
+      {/* Company logo + product wordmark */}
+      <div className="px-6 pt-6 pb-5 border-b border-white/10">
+        <Link href="/admin/checkins" className="inline-block rounded-md bg-paper px-3 py-2" aria-label={company.name}>
+          <CompanyLogo company={company} height={24} textClassName="text-base block" />
+        </Link>
+        <div className="mt-3 flex items-center gap-2">
+          <Wordmark size="sm" className="!text-white" />
+          <span className="eyebrow !text-tan">admin</span>
         </div>
       </div>
 
       {/* Navigation */}
       <nav className="flex-1 px-3 py-4 space-y-0.5">
         {NAV_ITEMS.map((item) => {
-          const isActive = pathname === item.href || pathname.startsWith(item.href + '?')
+          const isActive = pathname === item.href || pathname.startsWith(item.href + '/') || pathname.startsWith(item.href + '?')
           return (
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors duration-200 ${
                 isActive
-                  ? 'bg-violet-600 text-white'
-                  : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                  ? 'bg-tan text-white'
+                  : 'text-white/70 hover:bg-white/10 hover:text-white'
               }`}
             >
               {item.icon}
@@ -92,10 +100,10 @@ export function AdminSidebar() {
       </nav>
 
       {/* Back to portal + sign out */}
-      <div className="px-3 py-4 border-t border-slate-700 space-y-0.5">
+      <div className="px-3 py-4 border-t border-white/10 space-y-0.5">
         <Link
           href="/dashboard"
-          className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+          className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-white/70 hover:bg-white/10 hover:text-white transition-colors"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -104,7 +112,7 @@ export function AdminSidebar() {
         </Link>
         <button
           onClick={handleSignOut}
-          className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+          className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-white/70 hover:bg-white/10 hover:text-white transition-colors"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />

@@ -16,6 +16,40 @@ Self-hosted online check-in platform for short-term rental operators. Automates 
 
 ---
 
+## Branding (company name + logo)
+
+The portal is white-labelled per operating company. The default company is **Atlas Apartments** (seeded by `supabase/migrations/011_companies.sql`); its name and logo appear in the guest portal sidebar, the online check-in header, the login pages, the admin area and the browser title. The product itself is identified by the **check.in** wordmark (the dot on the *i* is the brand red).
+
+### Managing branding
+
+1. Sign in as an admin and open **Admin → Branding** (`/admin/company`).
+2. Edit the company name, website and support contacts, then **Save details**.
+3. Choose a logo file and **Upload logo**. The preview shows exactly how it renders in the sidebar. **Remove logo** falls back to the text name.
+
+Logos are stored in the public Supabase Storage bucket `company-logos` under `<company_id>/logo-<timestamp>.<ext>`; the path is recorded in `companies.logo_path`. Uploading a new logo replaces and deletes the previous file.
+
+### Logo specification
+
+Validated server-side in `lib/branding/logo-spec.ts` (`validateLogo`) and shown in the upload UI:
+
+| Rule | Value |
+|---|---|
+| Format | PNG, SVG or WebP (transparent background recommended) |
+| Orientation | Landscape, aspect ratio **4:1** (±15 %) |
+| Recommended export | **1200 × 300 px** |
+| Raster bounds | width 800–2400 px, height 200–600 px |
+| Max file size | 512 KB |
+| SVG | must have a `viewBox`; scripts, event handlers and `foreignObject` are rejected |
+| Surface | designed for light backgrounds (dark or coloured artwork) |
+
+Raster dimensions are read from the file header (PNG IHDR / WebP VP8, VP8L, VP8X), so the browser-reported MIME type is not trusted.
+
+### Design tokens
+
+The UI follows the Atlas Apartments / SkyViews template: Bricolage Grotesque for all text, white paper surfaces on a `#f4f4f4` canvas, near-black ink `#141414`, tan accent `#a58a6c`, 10 px radius cards and pill buttons. Tokens live in `app/globals.css` (CSS variables) and `tailwind.config.ts` (`paper`, `ink`, `stone`, `line`, `tan`, `positive`, `warning`, `danger`, `dot`). Reusable classes: `.card`, `.btn-primary`, `.btn-secondary`, `.btn-ghost`, `.input`, `.label`, `.badge`, `.eyebrow`.
+
+---
+
 ## Tech stack
 
 | Layer | Technology |
@@ -94,7 +128,7 @@ cp .env.local.example .env.local
 | `ACCOUNTING_API_KEY` | No | Bearer token for the accounting API |
 | `ADMIN_EMAIL` | Yes | Shown to guests in rejection emails and error pages |
 | `CRON_SECRET` | Yes | Shared secret between Supabase cron and app. Generate with: `openssl rand -hex 32` |
-| `NEXT_PUBLIC_PROPERTY_NAME` | Yes | Shown in UI headers, e.g. `Atlas Apartments` |
+| `NEXT_PUBLIC_PROPERTY_NAME` | No | Fallback company name before migration 011 runs. The live name and logo are managed in **Admin → Branding**. |
 
 ### 3. Supabase setup
 

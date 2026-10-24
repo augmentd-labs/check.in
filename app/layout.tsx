@@ -1,21 +1,31 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Bricolage_Grotesque } from 'next/font/google'
 import './globals.css'
 import { ReactQueryProvider } from '@/components/providers/react-query-provider'
+import { getCompany } from '@/lib/branding'
 
-const inter = Inter({ subsets: ['latin'] })
+const display = Bricolage_Grotesque({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-display',
+})
 
-const propertyName = process.env.NEXT_PUBLIC_PROPERTY_NAME ?? 'Guest Portal'
-
-export const metadata: Metadata = {
-  title: `CheckIn | ${propertyName}`,
-  description: `Guest portal for ${propertyName}`,
+export async function generateMetadata(): Promise<Metadata> {
+  const company = await getCompany()
+  return {
+    title: {
+      default: `check.in | ${company.name}`,
+      template: `%s · ${company.name}`,
+    },
+    description: `Online check-in and guest portal for ${company.name}`,
+    icons: { icon: '/icon.svg' },
+  }
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="en" className={display.variable}>
+      <body className="font-sans">
         <ReactQueryProvider>{children}</ReactQueryProvider>
       </body>
     </html>
