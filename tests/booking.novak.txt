@@ -1,6 +1,6 @@
-Mock booking for testing                                                                 
-  Migration 009_test_seed.sql:                                                                
-  - Booking number: TEST-2025-001                                                             
-  - Last name: Novak                                                                          
-  - Phone: any (no platform_guest_phone set → collected-only mode)                            
+Mock booking for testing
+  Migration 009_test_seed.sql:
+  - Booking number: TEST-2025-001
+  - Last name: Novak
+  - Phone: any (no platform_guest_phone set → collected-only mode)
   - Check-in: 2026-05-10 → 2026-05-13, property: "Test Apartment, Bratislava"
