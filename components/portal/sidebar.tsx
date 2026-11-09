@@ -1,4 +1,8 @@
 'use client'
+import { CompanyLogo } from '@/components/brand/company-logo'
+import type { CompanyBranding } from '@/lib/branding/types'
+import { LangSwitcher } from '@/components/lang-switcher'
+import type { Locale } from '@/lib/i18n/client'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useState } from 'react'
@@ -11,7 +15,7 @@ const items: { label: string; href: string; icon: IconName }[] = [
   { label: 'Your profile', href: '/profile', icon: 'heart' },
   { label: 'Link a booking', href: '/claim', icon: 'key' },
 ]
-export function Sidebar({ guestName }: { guestName: string | null }) {
+export function Sidebar({ guestName, company, locale = 'en' }: { guestName: string | null; company?: CompanyBranding; locale?: Locale }) {
   const pathname = usePathname()
   const router = useRouter()
   const [open, setOpen] = useState(false)
@@ -29,6 +33,7 @@ export function Sidebar({ guestName }: { guestName: string | null }) {
         <Link href="/dashboard" className="brand-link">
           <Brand />
         </Link>
+        {company && <CompanyLogo company={company} height={28} textClassName="text-sm" />}
         <div className="workspace-label">YOUR STAY, MADE SIMPLE</div>
         <div className="workspace-switch">
           <span className="workspace-avatar">
@@ -69,7 +74,7 @@ export function Sidebar({ guestName }: { guestName: string | null }) {
             Check in online <Icon name="arrow" size={15} />
           </Link>
         </div>
-        <div className="sidebar-bottom">
+        <div className="sidebar-bottom"><LangSwitcher locale={locale}/>
           <button
             className="workspace-nav"
             onClick={async () => {

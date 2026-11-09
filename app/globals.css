@@ -2,49 +2,179 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Brand tokens — derived from the Atlas Apartments / SkyViews template:
+ *   paper #ffffff · sunken #f4f4f4 · cream #ede9d2 / #f3f2ee
+ *   ink #141414 · body #333333 · stone #5f5e5a
+ *   tan accent #a58a6c · deep #635039 · wash #f2efe4
+ *   lines #e4e4e4 / rgba(165,138,108,.2)
+ *   positive #2f6b45 · warning #8a6116 · danger #b3261e
+ * Values are space-separated RGB channels so Tailwind can apply opacity.
+ */
 :root {
+  --paper: 255 255 255;
+  --paper-raised: 255 255 255;
+  --paper-sunken: 244 244 244;
+  --cream: 237 233 210;
+  --cream-soft: 243 242 238;
+  --brand-ink: 20 20 20;
+  --ink-soft: 51 51 51;
+  --stone: 95 94 90;
+  --stone-light: 153 151 146;
+  --brand-line: 228 228 228;
+  --line-strong: 201 201 198;
+  --tan: 165 138 108;
+  --tan-deep: 99 80 57;
+  --tan-wash: 242 239 228;
+  --positive: 47 107 69;
+  --positive-wash: 232 242 236;
+  --warning: 138 97 22;
+  --warning-wash: 250 243 226;
+  --danger: 179 38 30;
+  --danger-wash: 252 234 232;
+  /* the red-ish dot on the "i" in check.in */
+  --dot: 224 83 63;
+
+  --radius: 10px;
+
+  /* shadcn-style aliases mapped onto the brand palette */
   --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
+  --foreground: 0 0% 8%;
   --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
+  --card-foreground: 0 0% 8%;
   --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
-  --primary: 222.2 47.4% 11.2%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222.2 47.4% 11.2%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 222.2 84% 4.9%;
-  --radius: 0.5rem;
+  --popover-foreground: 0 0% 8%;
+  --primary: 0 0% 8%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 40 25% 95%;
+  --secondary-foreground: 0 0% 8%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 40 3% 37%;
+  --accent: 32 27% 54%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 3 71% 41%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 89%;
+  --input: 0 0% 89%;
+  --ring: 32 27% 54%;
 }
 
 .dark {
-  --background: 222.2 84% 4.9%;
-  --foreground: 210 40% 98%;
-  --card: 222.2 84% 4.9%;
-  --card-foreground: 210 40% 98%;
-  --popover: 222.2 84% 4.9%;
-  --popover-foreground: 210 40% 98%;
-  --primary: 210 40% 98%;
-  --primary-foreground: 222.2 47.4% 11.2%;
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-  --accent: 217.2 32.6% 17.5%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 212.7 26.8% 83.9%;
+  --paper: 30 30 30;
+  --paper-raised: 38 38 38;
+  --paper-sunken: 22 22 22;
+  --cream: 58 58 55;
+  --cream-soft: 42 42 40;
+  --brand-ink: 255 255 255;
+  --ink-soft: 216 216 216;
+  --stone: 160 160 155;
+  --stone-light: 120 120 115;
+  --brand-line: 51 51 51;
+  --line-strong: 74 74 74;
+  --tan: 196 172 140;
+  --tan-deep: 214 168 90;
+  --tan-wash: 46 46 46;
+  --positive: 111 187 140;
+  --positive-wash: 28 44 34;
+  --warning: 214 168 90;
+  --warning-wash: 48 40 24;
+  --danger: 228 119 110;
+  --danger-wash: 60 30 28;
+
+  --background: 0 0% 12%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 15%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 15%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 0 0% 100%;
+  --primary-foreground: 0 0% 8%;
+  --secondary: 0 0% 18%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 18%;
+  --muted-foreground: 0 0% 65%;
+  --accent: 32 35% 66%;
+  --accent-foreground: 0 0% 8%;
+  --destructive: 5 69% 66%;
+  --destructive-foreground: 0 0% 8%;
+  --border: 0 0% 20%;
+  --input: 0 0% 20%;
+  --ring: 32 35% 66%;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-paper-sunken text-ink-soft;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1, h2, h3, h4 {
+    @apply text-ink font-semibold tracking-tight;
+  }
+  ::selection {
+    @apply bg-tan/30;
+  }
+}
+
+@layer components {
+  /* Surfaces */
+  .card {
+    @apply bg-paper rounded-lg border border-line shadow-soft;
+  }
+  .card-hover {
+    @apply transition-shadow duration-300 ease-brand hover:shadow-card;
+  }
+
+  /* Buttons — pill shaped like the template CTAs */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5 text-sm font-medium transition-all duration-300 ease-brand
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-tan focus-visible:ring-offset-2
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-white hover:bg-ink-soft;
+  }
+  .btn-secondary {
+    @apply btn bg-paper text-ink border border-line-strong hover:border-ink hover:bg-paper-sunken;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink-soft hover:bg-paper-sunken;
+  }
+  .btn-tan {
+    @apply btn bg-tan text-white hover:bg-tan-deep;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-danger/90;
+  }
+  .btn-arrow {
+    @apply inline-flex items-center justify-center w-8 h-8 rounded-full bg-tan text-white shrink-0;
+  }
+
+  /* Form controls */
+  .input {
+    @apply block w-full rounded-lg border border-line-strong bg-paper px-3 py-2.5 text-sm text-ink placeholder:text-stone-light
+      transition-colors focus:outline-none focus:border-tan focus:ring-2 focus:ring-tan/30;
+  }
+  .label {
+    @apply block text-sm font-medium text-ink-soft mb-1;
+  }
+  .hint {
+    @apply text-xs text-stone;
+  }
+
+  /* Small pieces */
+  .badge {
+    @apply inline-flex items-center rounded-pill px-2.5 py-0.5 text-xs font-medium;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[.18em] text-stone;
+  }
+  .divider {
+    @apply border-t border-tan/20;
+  }
 }
 
 /* Shared hospitality design system */

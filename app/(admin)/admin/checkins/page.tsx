@@ -68,8 +68,8 @@ export default async function AdminCheckinsPage({
     <div className="px-6 py-8 max-w-7xl">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Pending Check-ins</h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <h1 className="text-2xl font-bold text-ink">Pending Check-ins</h1>
+          <p className="text-sm text-stone mt-1">
             {(checkins ?? []).length} awaiting review
           </p>
         </div>
@@ -79,7 +79,7 @@ export default async function AdminCheckinsPage({
           <select
             name="property"
             defaultValue={propertyFilter}
-            className="rounded-lg border-gray-300 shadow-sm focus:border-violet-500 focus:ring-violet-500 sm:text-sm border px-3 py-2"
+            className="rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
           >
             <option value="">All properties</option>
             {(properties ?? []).map((p) => (
@@ -90,7 +90,7 @@ export default async function AdminCheckinsPage({
           </select>
           <button
             type="submit"
-            className="px-4 py-2 text-sm font-medium text-white bg-violet-600 hover:bg-violet-700 rounded-lg"
+            className="btn-primary"
           >
             Filter
           </button>
@@ -98,25 +98,25 @@ export default async function AdminCheckinsPage({
       </div>
 
       {(checkins ?? []).length === 0 ? (
-        <div className="bg-white shadow rounded-lg p-12 text-center">
-          <p className="text-gray-500 text-lg font-medium">No pending check-ins</p>
-          <p className="text-gray-400 text-sm mt-1">All check-ins are up to date.</p>
+        <div className="card p-12 text-center">
+          <p className="text-stone text-lg font-medium">No pending check-ins</p>
+          <p className="text-stone-light text-sm mt-1">All check-ins are up to date.</p>
         </div>
       ) : (
-        <div className="bg-white shadow rounded-lg overflow-hidden">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+        <div className="card overflow-hidden">
+          <table className="min-w-full divide-y divide-line">
+            <thead className="bg-paper-sunken">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Guest</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Property</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Check-in</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Residence</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID type</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Submitted</th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-stone uppercase tracking-wider">Guest</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-stone uppercase tracking-wider">Property</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-stone uppercase tracking-wider">Check-in</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-stone uppercase tracking-wider">Residence</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-stone uppercase tracking-wider">ID type</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-stone uppercase tracking-wider">Submitted</th>
+                <th className="px-6 py-3 text-right text-xs font-medium text-stone uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-white divide-y divide-line">
               {(checkins ?? []).map((c) => {
                 const guest = c.guests
                 const guestName = guest
@@ -127,31 +127,31 @@ export default async function AdminCheckinsPage({
                   : '—'
 
                 return (
-                  <tr key={c.id} className="hover:bg-gray-50">
+                  <tr key={c.id} className="hover:bg-paper-sunken">
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm font-medium text-gray-900">{guestName}</div>
-                      <div className="text-xs text-gray-400">{guest?.email ?? '—'}</div>
+                      <div className="text-sm font-medium text-ink">{guestName}</div>
+                      <div className="text-xs text-stone-light">{guest?.email ?? '—'}</div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-ink-soft">
                       {c.properties?.name ?? '—'}
-                      <div className="text-xs text-gray-400">{c.properties?.city}</div>
+                      <div className="text-xs text-stone-light">{c.properties?.city}</div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-ink">
                       {format(new Date(c.check_in), 'dd MMM yyyy')}
-                      <div className="text-xs text-gray-400">
+                      <div className="text-xs text-stone-light">
                         {c.adults}A {c.children > 0 ? `${c.children}C` : ''}
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-ink-soft">
                       {residence}
                       {guest?.country_of_residence && guest.country_of_residence !== guest.address_country && (
-                        <div className="text-xs text-gray-400">Resident: {guest.country_of_residence}</div>
+                        <div className="text-xs text-stone-light">Resident: {guest.country_of_residence}</div>
                       )}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 capitalize">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-ink-soft capitalize">
                       {guest?.id_type?.replace('_', ' ') ?? '—'}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-stone">
                       {c.checkin_submitted_at
                         ? format(new Date(c.checkin_submitted_at), 'dd MMM HH:mm')
                         : '—'}

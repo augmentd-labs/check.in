@@ -1,3 +1,5 @@
+import { getLocale } from '@/lib/i18n'
+import { getCompany } from '@/lib/branding'
 import { createClient } from '@/lib/supabase/server'
 import { Sidebar } from '@/components/portal/sidebar'
 
@@ -6,6 +8,7 @@ export default async function PortalLayout({
 }: {
   children: React.ReactNode
 }) {
+  const company = await getCompany()
   const supabase = createClient()
   const {
     data: { user },
@@ -27,7 +30,7 @@ export default async function PortalLayout({
 
   return (
     <div className="admin-shell portal-shell">
-      <Sidebar guestName={guestName} />
+      <Sidebar guestName={guestName} company={company} locale={getLocale()} />
       <main className="admin-main portal-main">{children}</main>
     </div>
   )

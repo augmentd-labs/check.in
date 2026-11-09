@@ -9,7 +9,7 @@ const GuestProfileUpdateSchema = z.object({
   date_of_birth: z.string().optional().nullable(),
   id_type: z.enum(['passport', 'national_id']).optional().nullable(),
   id_number: z.string().optional(),
-  country_of_residence: z.string().optional().nullable(),
+  country_of_residence: z.string().min(1, 'Country of residence is required').optional(),
 })
 
 export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {

@@ -1,10 +1,13 @@
 'use client'
+import { CompanyLogo } from '@/components/brand/company-logo'
+import type { CompanyBranding } from '@/lib/branding/types'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { Brand, Icon, type IconName } from '@/components/workspace/icon'
 const items: { label: string; href: string; icon: IconName }[] = [
+  { label: 'Company & branding', href: '/admin/company', icon: 'settings' },
   { label: 'Overview', href: '/admin', icon: 'grid' },
   { label: 'Companies', href: '/admin/companies', icon: 'building' },
   { label: 'Apartments', href: '/admin/apartments', icon: 'home' },
@@ -14,7 +17,7 @@ const items: { label: string; href: string; icon: IconName }[] = [
   { label: 'Property settings', href: '/admin/properties', icon: 'settings' },
   { label: 'Exports', href: '/admin/exports', icon: 'page' },
 ]
-export function AdminSidebar() {
+export function AdminSidebar({ company }: { company?: CompanyBranding }) {
   const pathname = usePathname()
   const router = useRouter()
   const [open, setOpen] = useState(false)
@@ -34,6 +37,7 @@ export function AdminSidebar() {
         <Link className="brand-link" href="/admin">
           <Brand />
         </Link>
+        {company && <CompanyLogo company={company} height={28} textClassName="text-sm" />}
         <div className="workspace-label">HOSPITALITY WORKSPACE</div>
         <div className="workspace-switch">
           <span className="workspace-avatar">W</span>

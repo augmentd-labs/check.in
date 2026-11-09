@@ -1,6 +1,15 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
+function detectLocale(request: NextRequest): 'en' | 'sk' {
+  // Honour an existing cookie first
+  if (request.cookies.get('locale')?.value === 'sk') return 'sk'
+  if (request.cookies.get('locale')?.value === 'en') return 'en'
+  // Fall back to the browser's Accept-Language header
+  const accept = request.headers.get('accept-language') ?? ''
+  return accept.toLowerCase().startsWith('sk') ? 'sk' : 'en'
+}
+
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname
   // Company pages contain public guide content only. Keep the visual workspace
@@ -22,6 +31,16 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next({ request })
   }
   let supabaseResponse = NextResponse.next({ request })
+
+  // Set locale cookie on first visit so server components can read it
+  if (!request.cookies.get('locale')) {
+    const locale = detectLocale(request)
+    supabaseResponse.cookies.set('locale', locale, {
+      path: '/',
+      maxAge: 60 * 60 * 24 * 365,
+      sameSite: 'lax',
+    })
+  }
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

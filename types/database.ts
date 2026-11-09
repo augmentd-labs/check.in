@@ -64,6 +64,48 @@ export type Database = {
         }
         Relationships: []
       }
+      companies: {
+        Row: {
+          created_at: string
+          id: string
+          is_default: boolean
+          logo_path: string | null
+          logo_updated_at: string | null
+          name: string
+          slug: string
+          support_email: string | null
+          support_phone: string | null
+          updated_at: string
+          website: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          logo_path?: string | null
+          logo_updated_at?: string | null
+          name: string
+          slug: string
+          support_email?: string | null
+          support_phone?: string | null
+          updated_at?: string
+          website?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          logo_path?: string | null
+          logo_updated_at?: string | null
+          name?: string
+          slug?: string
+          support_email?: string | null
+          support_phone?: string | null
+          updated_at?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
       compliance_exports: {
         Row: {
           created_at: string
@@ -265,6 +307,7 @@ export type Database = {
           }
           checkin_review_mode: 'auto' | 'always_review' | 'conditions'
           city: string
+          company_id: string | null
           created_at: string
           house_rules_url: string | null
           id: string
@@ -286,6 +329,7 @@ export type Database = {
           }
           checkin_review_mode?: 'auto' | 'always_review' | 'conditions'
           city: string
+          company_id?: string | null
           created_at?: string
           house_rules_url?: string | null
           id?: string
@@ -307,6 +351,7 @@ export type Database = {
           }
           checkin_review_mode?: 'auto' | 'always_review' | 'conditions'
           city?: string
+          company_id?: string | null
           created_at?: string
           house_rules_url?: string | null
           id?: string

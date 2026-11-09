@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { getDictionary } from '@/lib/i18n'
 import WelcomeWizard from './welcome-wizard'
 import { WelcomeFrame } from '@/components/workspace/welcome-frame'
 
@@ -18,6 +19,7 @@ export default async function WelcomePage({
       />
     )
   }
+  const { dict, locale } = getDictionary()
   // Pass existing session if the guest is already logged in — wizard can skip account step
   const supabase = createClient()
   const {
@@ -74,7 +76,7 @@ export default async function WelcomePage({
       companySlug={searchParams.company}
       apartmentSlug={searchParams.apartment}
     >
-      <WelcomeWizard isLoggedIn={!!user} existingProfile={existingProfile} />
+      <WelcomeWizard dict={dict} locale={locale} isLoggedIn={!!user} existingProfile={existingProfile} />
     </WelcomeFrame>
   )
 }

@@ -32,7 +32,7 @@ function SortLink({
   return (
     <a
       href={`/admin/guests?q=${search}&sort=${field}&dir=${nextDir}&status=${status}`}
-      className={`hover:text-gray-700 ${isActive ? 'text-gray-700' : 'text-gray-500'}`}
+      className={`hover:text-ink ${isActive ? 'text-ink-soft' : 'text-stone'}`}
     >
       {label}{arrow}
     </a>
@@ -97,10 +97,10 @@ export default async function AdminGuestsPage({
   return (
     <div className="px-6 py-8 max-w-7xl">
       <div className="flex items-center justify-between mb-8">
-        <h1 className="text-2xl font-bold text-slate-900">Guests</h1>
+        <h1 className="text-2xl font-bold text-ink">Guests</h1>
         <a
           href={exportUrl}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white bg-violet-600 hover:bg-violet-700 transition-colors"
+          className="btn-primary"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -120,18 +120,18 @@ export default async function AdminGuestsPage({
             name="q"
             defaultValue={search}
             placeholder="Search by name or email…"
-            className="flex-1 min-w-0 rounded-lg border-gray-300 shadow-sm focus:border-violet-500 focus:ring-violet-500 sm:text-sm border px-3 py-2"
+            className="flex-1 min-w-0 rounded-lg border-line-strong shadow-sm focus:border-tan focus:ring-tan/40 sm:text-sm border px-3 py-2"
           />
           <button
             type="submit"
-            className="px-4 py-2 text-sm font-medium text-white bg-violet-600 hover:bg-violet-700 rounded-lg"
+            className="btn-primary"
           >
             Search
           </button>
           {search && (
             <a
               href={`/admin/guests?sort=${sort}&dir=${dir}&status=${status}`}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50"
+              className="px-4 py-2 text-sm font-medium text-ink-soft bg-white border border-line-strong rounded-lg hover:bg-paper-sunken"
             >
               Clear
             </a>
@@ -139,15 +139,15 @@ export default async function AdminGuestsPage({
         </form>
 
         {/* Status tabs */}
-        <div className="flex rounded-lg border border-gray-300 overflow-hidden text-sm">
+        <div className="flex rounded-lg border border-line-strong overflow-hidden text-sm">
           {(['all', 'active', 'anonymized'] as const).map((s) => (
             <a
               key={s}
               href={`/admin/guests?q=${search}&sort=${sort}&dir=${dir}&status=${s}`}
               className={`px-3 py-2 font-medium capitalize ${
                 status === s
-                  ? 'bg-violet-600 text-white'
-                  : 'bg-white text-gray-600 hover:bg-gray-50'
+                  ? 'bg-ink text-white'
+                  : 'bg-white text-ink-soft hover:bg-paper-sunken'
               }`}
             >
               {s}
@@ -156,16 +156,16 @@ export default async function AdminGuestsPage({
         </div>
       </div>
 
-      <p className="text-sm text-slate-500 mb-4">
+      <p className="text-sm text-stone mb-4">
         {count ?? 0} guest{(count ?? 0) !== 1 ? 's' : ''}
         {search && ` matching "${search}"`}
         {status !== 'all' && ` · ${status}`}
       </p>
 
       {/* Table */}
-      <div className="bg-white shadow rounded-lg overflow-hidden">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
+      <div className="card overflow-hidden">
+        <table className="min-w-full divide-y divide-line">
+          <thead className="bg-paper-sunken">
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">
                 <SortLink field="last_name" label="Name" current={sort} dir={dir} search={search} status={status} />
@@ -173,46 +173,46 @@ export default async function AdminGuestsPage({
               <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">
                 <SortLink field="email" label="Email" current={sort} dir={dir} search={search} status={status} />
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Country</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stays</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-stone uppercase tracking-wider">Country</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-stone uppercase tracking-wider">Stays</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-stone uppercase tracking-wider">Status</th>
               <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">
                 <SortLink field="created_at" label="Registered" current={sort} dir={dir} search={search} status={status} />
               </th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
+          <tbody className="bg-white divide-y divide-line">
             {(guests ?? []).map((guest) => {
               const isAnon = !!guest.anonymized_at
               return (
-                <tr key={guest.id} className="hover:bg-gray-50">
+                <tr key={guest.id} className="hover:bg-paper-sunken">
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm font-medium text-gray-900">
+                    <div className="text-sm font-medium text-ink">
                       {isAnon ? ANON : `${guest.first_name ?? ''} ${guest.last_name ?? ''}`.trim() || '—'}
                     </div>
-                    <div className="text-xs text-gray-400 font-mono">{guest.id.slice(0, 8)}…</div>
+                    <div className="text-xs text-stone-light font-mono">{guest.id.slice(0, 8)}…</div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-stone">
                     {isAnon ? ANON : guest.email ?? '—'}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-stone">
                     {isAnon ? '—' : guest.country_of_residence ?? '—'}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-ink">
                     {reservationCountMap[guest.id] ?? 0}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     {isAnon ? (
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-cream-soft text-ink-soft">
                         Anonymized {format(new Date(guest.anonymized_at!), 'dd MMM yyyy')}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-positive-wash text-positive">
                         Active
                       </span>
                     )}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-stone">
                     {format(new Date(guest.created_at), 'dd MMM yyyy')}
                   </td>
                 </tr>
@@ -220,7 +220,7 @@ export default async function AdminGuestsPage({
             })}
             {(guests ?? []).length === 0 && (
               <tr>
-                <td colSpan={6} className="px-6 py-12 text-center text-sm text-gray-500">
+                <td colSpan={6} className="px-6 py-12 text-center text-sm text-stone">
                   No guests found.
                 </td>
               </tr>
@@ -232,12 +232,12 @@ export default async function AdminGuestsPage({
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="mt-4 flex justify-between items-center">
-          <p className="text-sm text-slate-500">Page {page} of {totalPages}</p>
+          <p className="text-sm text-stone">Page {page} of {totalPages}</p>
           <div className="flex gap-2">
             {page > 1 && (
               <a
                 href={`/admin/guests?q=${search}&sort=${sort}&dir=${dir}&status=${status}&page=${page - 1}`}
-                className="px-3 py-1.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50"
+                className="px-3 py-1.5 text-sm font-medium text-ink-soft bg-white border border-line-strong rounded-lg hover:bg-paper-sunken"
               >
                 Previous
               </a>
@@ -245,7 +245,7 @@ export default async function AdminGuestsPage({
             {page < totalPages && (
               <a
                 href={`/admin/guests?q=${search}&sort=${sort}&dir=${dir}&status=${status}&page=${page + 1}`}
-                className="px-3 py-1.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50"
+                className="px-3 py-1.5 text-sm font-medium text-ink-soft bg-white border border-line-strong rounded-lg hover:bg-paper-sunken"
               >
                 Next
               </a>
