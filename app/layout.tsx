@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { ReactQueryProvider } from '@/components/providers/react-query-provider'
 
-const propertyName = process.env.NEXT_PUBLIC_PROPERTY_NAME ?? 'Guest Portal'
+const propertyName = process.env.NEXT_PUBLIC_PROPERTY_NAME ?? 'Atlas Apartments'
 
 export const metadata: Metadata = {
-  title: `Checkin — a better welcome | ${propertyName}`,
+  title: `check.in by Augmentd Labs | ${propertyName}`,
   description: `Guest portal for ${propertyName}`,
 }
 

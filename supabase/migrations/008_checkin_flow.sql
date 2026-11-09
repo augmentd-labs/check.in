@@ -1,5 +1,9 @@
 -- Migration 008: Check-in flow automation
 
+-- Required on newly provisioned Supabase projects before scheduling HTTP jobs.
+CREATE EXTENSION IF NOT EXISTS pg_cron;
+CREATE EXTENSION IF NOT EXISTS pg_net WITH SCHEMA extensions;
+
 -- ─── reservations: check-in lifecycle timestamps + platform phone ─────────────
 
 ALTER TABLE public.reservations

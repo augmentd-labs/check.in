@@ -34,17 +34,17 @@ export type WorkspaceData = { companies: Company[]; apartments: Apartment[] }
 export const initialWorkspace: WorkspaceData = {
   companies: [
     {
-      id: 'skyviews',
-      name: 'SkyViews Apartments',
-      slug: 'skyviews',
-      initials: 'SV',
+      id: 'atlas-apartments',
+      name: 'Atlas Apartments',
+      slug: 'atlas-apartments',
+      initials: 'AA',
       city: 'Bratislava, Slovakia',
       color: '#526358',
-      email: 'booking@skyviews.sk',
-      phone: '+421 948 667 773',
+      email: 'hello@atlas-apartments.example',
+      phone: '',
       headline: 'A different view of Bratislava.',
       description:
-        'Thoughtfully designed apartments. Beautiful city views. A little more room to feel at home. Discover your own corner of Bratislava with SkyViews.',
+        'Thoughtfully designed apartments. Beautiful city views. A little more room to feel at home. Discover your own corner of Bratislava with Atlas Apartments.',
       image: '/images/apartment-1.webp',
       published: true,
     },
@@ -82,7 +82,7 @@ export const initialWorkspace: WorkspaceData = {
   apartments: [
     {
       id: '088',
-      companyId: 'skyviews',
+      companyId: 'atlas-apartments',
       name: 'Sky Park I',
       slug: 'sky-park-i',
       address: 'Čulenova 5',
@@ -102,7 +102,7 @@ export const initialWorkspace: WorkspaceData = {
     },
     {
       id: '265',
-      companyId: 'skyviews',
+      companyId: 'atlas-apartments',
       name: 'Sky Park IV',
       slug: 'sky-park-iv',
       address: 'Bottova 1',
@@ -122,7 +122,7 @@ export const initialWorkspace: WorkspaceData = {
     },
     {
       id: 'panorama',
-      companyId: 'skyviews',
+      companyId: 'atlas-apartments',
       name: 'Panorama City',
       slug: 'panorama-city',
       address: 'Landererova 8',
@@ -142,7 +142,7 @@ export const initialWorkspace: WorkspaceData = {
     },
     {
       id: 'eurovea',
-      companyId: 'skyviews',
+      companyId: 'atlas-apartments',
       name: 'Eurovea Tower',
       slug: 'eurovea-tower',
       address: 'Pribinova 40',

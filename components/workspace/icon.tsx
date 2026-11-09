@@ -183,23 +183,7 @@ export function Icon({
 export function Brand({ light = false }: { light?: boolean }) {
   return (
     <span className={`brand ${light ? 'brand-light' : ''}`}>
-      <span className="brand-symbol">
-        <svg
-          width="24"
-          height="26"
-          viewBox="0 0 24 26"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M5 21V9l7-5 7 5v12M2 22h20M9 22V12h6v10"
-            stroke="currentColor"
-            strokeWidth="1.7"
-          />
-          <path d="m16 5 3-3m0 3-3-3" stroke="currentColor" />
-        </svg>
-      </span>
-      checkin<span className="brand-dot">.</span>
+      check<span className="brand-dot">.</span>in
     </span>
   )
 }

@@ -38,7 +38,7 @@ export function WelcomeFrame({
           <span>YOUR STAY, MADE SIMPLE</span>
         </Link>
         <span className="powered-by">
-          Welcomed with <Brand />
+          <Brand /> <a href="https://augmentd.eu" target="_blank" rel="noreferrer">by Augmentd Labs</a>
         </span>
       </header>
       <div className="welcome-layout">

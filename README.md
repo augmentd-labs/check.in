@@ -256,13 +256,13 @@ This first UI iteration adds a shared hospitality design inspired by the HTML re
 
 - `/` — visual workspace with company filtering, company creation/editing, apartment creation/editing, and an editable company landing-page preview. Use the sidebar to switch views.
 - `/admin`, `/admin/companies`, `/admin/apartments`, `/admin/pages` — the same design tools inside the existing authenticated admin shell. Existing check-ins, guests, property settings, and exports remain accessible.
-- `/check-in/skyviews` — example company landing page.
-- `/check-in/skyviews/apartments/sky-park-i` — example apartment guest guide. The short `/check-in/skyviews/sky-park-i` address redirects here.
-- `/welcome?company=skyviews&apartment=sky-park-i` — branded onboarding. Without Supabase configuration this shows an explicitly labelled form preview; with configuration it wraps the existing reservation wizard. Company/apartment parameters currently provide presentation context only; reservation verification is unchanged.
+- `/check-in/atlas-apartments` — example company landing page.
+- `/check-in/atlas-apartments/apartments/sky-park-i` — example apartment guest guide. The short `/check-in/atlas-apartments/sky-park-i` address redirects here.
+- `/welcome?company=atlas-apartments&apartment=sky-park-i` — branded onboarding. Without Supabase configuration this shows an explicitly labelled form preview; with configuration it wraps the existing reservation wizard. Company/apartment parameters currently provide presentation context only; reservation verification is unchanged.
 
 Company and apartment edits are stored under `checkin-design-workspace-v1` in browser local storage. Changes survive reloads and are shared between tabs on the same origin, but are not shared with other browsers, devices, or hosts. Guest pages consume the same content. Draft company pages and draft apartment guides are hidden unless opened using `?preview=1`. These draft controls are for the visual prototype, not production access control. Public guides contain no door PINs or Wi-Fi passwords.
 
-For a single-company deployment such as `checkin.company.name`, set server environment variable `CHECKIN_COMPANY_SLUG=skyviews`. The root then shows that company's landing page, and `/apartments/sky-park-i` shows its guide. This is a deployment-level mapping; dynamic custom-domain verification and routing are not implemented yet. Leave this variable unset to explore the workspace at `/`.
+For a single-company deployment such as `checkin.company.name`, set server environment variable `CHECKIN_COMPANY_SLUG=atlas-apartments`. The root then shows that company's landing page, and `/apartments/sky-park-i` shows its guide. This is a deployment-level mapping; dynamic custom-domain verification and routing are not implemented yet. Leave this variable unset to explore the workspace at `/`.
 
 Run `npm ci` and `npm run dev`. The visual workspace, public guides, sign-in UI, and onboarding preview work without service credentials. Full production builds still need the existing app's environment variables, including `ENCRYPTION_KEY` because the existing encryption module reads it during import.
 

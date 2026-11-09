@@ -663,7 +663,7 @@ export function GuestExperience({
         </span>
         <p>A more personal way to stay.</p>
         <span className="powered-by">
-          Welcomed with <Brand />
+          <Brand /> <a href="https://augmentd.eu" target="_blank" rel="noreferrer">by Augmentd Labs</a>
         </span>
       </footer>
     </div>

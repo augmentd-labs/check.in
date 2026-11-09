@@ -36,7 +36,7 @@ export function Workspace({
   const [editing, setEditing] = useState<Company | Apartment | null>(null)
   const [toast, setToast] = useState('')
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [editorCompany, setEditorCompany] = useState('skyviews')
+  const [editorCompany, setEditorCompany] = useState('atlas-apartments')
   const selectedCompany = data.companies.find((c) => c.id === companyId)
   const companies = data.companies.filter(
     (c) =>
@@ -157,7 +157,7 @@ export function Workspace({
                 <br />
                 Happier guests.
               </p>
-              <Link href="/check-in/skyviews">
+              <Link href="/check-in/atlas-apartments">
                 Explore the guest experience <Icon name="arrow" size={15} />
               </Link>
             </div>
@@ -589,7 +589,7 @@ export function Workspace({
               </div>
               <Link
                 className="button button-outline"
-                href="/check-in/skyviews/apartments/sky-park-i"
+                href="/check-in/atlas-apartments/apartments/sky-park-i"
               >
                 Take a guest tour <Icon name="arrow" size={16} />
               </Link>
@@ -597,7 +597,7 @@ export function Workspace({
           )}
           <footer className="workspace-footer">
             <span>
-              <Brand /> <span>Made for a better welcome.</span>
+              <Brand /> <a href="https://augmentd.eu" target="_blank" rel="noreferrer">by Augmentd Labs</a>
             </span>
             <span>Thoughtful stays start with the little things.</span>
           </footer>
@@ -638,7 +638,7 @@ export function Workspace({
                 stored in this browser only. No reservations, private access
                 codes, or production settings are changed.
               </p>
-              <Link className="button button-primary" href="/check-in/skyviews">
+              <Link className="button button-primary" href="/check-in/atlas-apartments">
                 Explore a company page <Icon name="arrow" size={16} />
               </Link>
               <Link className="text-link" href="/login">

@@ -4014,3 +4014,10 @@ button {
     backdrop-filter: blur(1px);
   }
 }
+
+/* Atlas launch: readable body copy and a text-only application wordmark. */
+.guide-intro, .instruction p, .instruction li, .guide-tip p, .local-card p,
+.extras-list p, .checkin-callout p, .guide-host-card p,
+.landing-intro > p:not(.eyebrow), .hospitality-note > p:last-of-type { color: #66715f; }
+.powered-by a, .workspace-footer a, .login-page footer a { color: #66715f; text-decoration: underline; text-underline-offset: 3px; }
+.brand-dot { margin: 0 1px; }

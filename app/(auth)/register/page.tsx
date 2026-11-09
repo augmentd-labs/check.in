@@ -137,7 +137,7 @@ export default function RegisterPage() {
         </div>
         <footer>
           <Brand />
-          <span>Made for a better welcome.</span>
+          <a href="https://augmentd.eu" target="_blank" rel="noreferrer">by Augmentd Labs</a>
         </footer>
       </main>
     </div>
