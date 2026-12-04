@@ -1,3 +1,4 @@
+import { invoiceBilling } from '@/lib/billing/schema'
 import { NextResponse, type NextRequest } from 'next/server'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
@@ -84,6 +85,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Accounting API not configured' }, { status: 500 })
   }
 
+  const billing = invoiceBilling(reservation.invoice_details)
+  const customerName = billing?.customerName || [guest.first_name, guest.last_name].filter(Boolean).join(' ')
+  const customerEmail = billing?.customerEmail || guest.email
+
   let invoiceId: string
   let pdfBuffer: Buffer
 
@@ -107,11 +112,18 @@ export async function POST(request: NextRequest) {
         children: reservation.children,
         property_name: property?.name,
         property_address: property ? `${property.address}, ${property.city}` : undefined,
-        billing_name: guest.billing_name,
-        billing_address: guest.billing_address,
-        billing_vat_number: guest.billing_vat_number,
-        guest_name: [guest.first_name, guest.last_name].filter(Boolean).join(' '),
-        guest_email: guest.email,
+        billing_name: billing ? (billing.business ? billing.company : customerName) : guest.billing_name || customerName,
+        billing_address: billing ? (billing.business ? [billing.street,billing.city,billing.postalCode].join(', ') : null) : guest.billing_address,
+        billing_vat_number: billing ? billing.vat || null : guest.billing_vat_number,
+        billing_company_id: billing?.companyId || null,
+        billing_contact_name: billing?.contactName || customerName,
+        billing_country: billing?.country || null,
+        billing_email: customerEmail,
+        invoice_details: billing,
+        include_guest_names: billing?.includeGuestNames || false,
+        guest_names: billing?.guestNames || [],
+        guest_name: customerName,
+        guest_email: customerEmail,
       }),
     })
 
@@ -146,8 +158,8 @@ export async function POST(request: NextRequest) {
   // Email PDF via Resend
   try {
     await sendInvoiceEmail({
-      to: guest.email,
-      guestName: [guest.first_name, guest.last_name].filter(Boolean).join(' ') || 'Guest',
+      to: customerEmail,
+      guestName: customerName || 'Guest',
       invoiceId,
       pdfBuffer,
     })

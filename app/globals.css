@@ -3777,229 +3777,229 @@ button {
 }
 /* Keep secondary information comfortable to read on both workspaces and guides. */
 .workspace-nav {
-  font-size: 13px;
+  font-size: 14px;
 }
 .workspace-switch strong {
-  font-size: 12px;
+  font-size: 14px;
 }
 .workspace-switch small {
-  font-size: 9px;
+  font-size: 14px;
 }
 .sidebar-note strong {
-  font-size: 12px;
+  font-size: 14px;
 }
 .sidebar-note p {
-  font-size: 11px;
-  color: #77806c;
+  font-size: 14px;
+  color: #596251;
 }
 .sidebar-note a {
-  font-size: 10px;
+  font-size: 14px;
 }
 .sidebar-bottom > .workspace-nav {
-  font-size: 12px;
+  font-size: 14px;
 }
 .workspace-user strong {
-  font-size: 11px;
+  font-size: 14px;
 }
 .workspace-user small {
-  font-size: 10px;
+  font-size: 14px;
 }
 .breadcrumb {
-  font-size: 11px;
+  font-size: 14px;
 }
 .preview-chip {
-  font-size: 10px;
+  font-size: 14px;
 }
 .page-description {
-  font-size: 13px;
-  color: #77806e;
+  font-size: 14px;
+  color: #596251;
 }
 .filter-description {
-  font-size: 11px;
-  color: #7c8473;
+  font-size: 14px;
+  color: #596251;
 }
 .sample-label {
-  font-size: 10px;
-  color: #7d8673;
+  font-size: 14px;
+  color: #596251;
 }
 .company-select select {
-  font-size: 12px;
+  font-size: 14px;
 }
 .stat-top {
-  font-size: 12px;
+  font-size: 14px;
 }
 .stat-card > small {
-  font-size: 10px;
-  color: #7b846f;
+  font-size: 14px;
+  color: #596251;
 }
 .section-heading h2 {
   font-size: 19px;
 }
 .section-heading p {
-  font-size: 12px;
-  color: #7c8770;
+  font-size: 14px;
+  color: #596251;
 }
 .search-field input {
-  font-size: 12px;
+  font-size: 14px;
 }
 .company-card-title h3 {
   font-size: 16px;
 }
 .company-card-title p {
-  font-size: 11px;
-  color: #7c8870;
+  font-size: 14px;
+  color: #596251;
 }
 .company-card-facts,
 .company-card-facts span {
-  font-size: 10px;
-  color: #778469;
+  font-size: 14px;
+  color: #596251;
 }
 .company-url {
-  font-size: 10px;
-  color: #7a886b;
+  font-size: 14px;
+  color: #596251;
 }
 .company-card-actions > button {
-  font-size: 12px;
+  font-size: 14px;
 }
 .add-company-card strong {
   font-size: 14px;
 }
 .add-company-card p {
-  font-size: 11px;
-  color: #7d8a70;
+  font-size: 14px;
+  color: #596251;
 }
 .add-company-card b {
-  font-size: 12px;
+  font-size: 14px;
 }
 .apartment-brand {
-  font-size: 10px;
+  font-size: 14px;
 }
 .apartment-card-body h3 {
   font-size: 16px;
 }
 .apartment-card-body > p {
-  font-size: 11px;
-  color: #7d8b6f;
+  font-size: 14px;
+  color: #596251;
 }
 .apartment-amenities {
-  font-size: 10px;
-  color: #77886a;
+  font-size: 14px;
+  color: #596251;
 }
 .experience-banner p:last-child {
-  font-size: 12px;
-  color: #7d8c6a;
+  font-size: 14px;
+  color: #596251;
 }
 .experience-banner > .button {
-  font-size: 12px;
+  font-size: 14px;
 }
 .company-card-facts svg,
 .apartment-amenities svg {
-  color: #8c9a78;
+  color: #596251;
 }
 .form-note {
-  color: #78886a;
+  color: #596251;
 }
 .entity-form label {
-  font-size: 12px;
-  color: #68795b;
+  font-size: 14px;
+  color: #596251;
 }
 .entity-form input,
 .entity-form textarea,
 .entity-form select {
-  font-size: 13px;
+  font-size: 14px;
 }
 .entity-form label > small {
-  font-size: 11px;
-  color: #7d8e6c;
+  font-size: 14px;
+  color: #596251;
 }
 .guest-header nav {
-  font-size: 12px;
-  color: #6a775e;
+  font-size: 14px;
+  color: #596251;
 }
 .landing-intro > p:not(.eyebrow) {
-  color: #78866c;
+  color: #596251;
 }
 .landing-values > span {
-  font-size: 11px;
-  color: #748564;
+  font-size: 14px;
+  color: #596251;
 }
 .landing-apartments .section-heading p {
-  color: #7c8b6e;
+  color: #596251;
 }
 .guest-apartment-info p:not(.eyebrow) {
-  font-size: 12px;
-  color: #7c8c6b;
+  font-size: 14px;
+  color: #596251;
 }
 .apartment-guest-link {
-  font-size: 12px;
-  color: #6b8256;
+  font-size: 14px;
+  color: #596251;
 }
 .hospitality-note > p:last-of-type {
-  font-size: 13px;
-  color: #7c8d69;
+  font-size: 14px;
+  color: #596251;
 }
 .guest-contact p:last-child {
-  font-size: 12px;
-  color: #7e8f6c;
+  font-size: 14px;
+  color: #596251;
 }
 .guest-contact .text-link {
-  font-size: 11px;
+  font-size: 14px;
 }
 .guide-navigation > button {
-  font-size: 12px;
-  color: #7d916b;
+  font-size: 14px;
+  color: #596251;
 }
 .guide-host-card p {
-  font-size: 12px;
-  color: #7c906a;
+  font-size: 14px;
+  color: #596251;
 }
 .guide-host-card a {
-  font-size: 11px;
+  font-size: 14px;
 }
 .guide-intro {
-  font-size: 13px;
-  color: #7a8c68;
+  font-size: 14px;
+  color: #596251;
 }
 .checkin-callout h3 {
   font-size: 14px;
 }
 .checkin-callout p {
-  font-size: 12px;
-  color: #7a8f66;
+  font-size: 14px;
+  color: #596251;
 }
 .checkin-callout .button {
-  font-size: 11px;
+  font-size: 14px;
 }
 .instruction h3 {
   font-size: 15px;
-  color: #627b4f;
+  color: #596251;
 }
 .instruction p,
 .instruction li {
-  font-size: 13px;
-  color: #788c65;
+  font-size: 14px;
+  color: #596251;
 }
 .instruction .text-link {
-  font-size: 12px;
+  font-size: 14px;
 }
 .guide-tip p {
-  font-size: 12px;
-  color: #7a8e66;
+  font-size: 14px;
+  color: #596251;
 }
 .local-card p {
-  font-size: 12px;
-  color: #7e916b;
+  font-size: 14px;
+  color: #596251;
 }
 .extras-list p {
-  font-size: 12px;
-  color: #7d9168;
+  font-size: 14px;
+  color: #596251;
 }
 .extras-list .button {
-  font-size: 11px;
+  font-size: 14px;
 }
 .welcome-flow-heading > p:last-child {
-  font-size: 13px;
-  color: #7d8e6c;
+  font-size: 14px;
+  color: #596251;
 }
 .registration-preview form > p {
   font-size: 13px;
@@ -4151,3 +4151,50 @@ button {
 .landing-intro > p:not(.eyebrow), .hospitality-note > p:last-of-type { color: #66715f; }
 .powered-by a, .workspace-footer a, .login-page footer a { color: #66715f; text-decoration: underline; text-underline-offset: 3px; }
 .brand-dot { margin: 0 1px; }
+
+/* Supplied Atlas artwork keeps its original proportions and transparent canvas. */
+.atlas-logo { width: 180px; height: auto; object-fit: contain; object-position: left center; }
+.guest-wordmark:has(.atlas-logo) { display: flex; }
+.workspace-sidebar > .atlas-logo { width: 150px; margin: 20px 0 6px; }
+.company-monogram:has(.atlas-logo) { width: 110px; height: 54px; background: #fcfbf7 !important; padding: 5px; }
+.company-monogram .atlas-logo { width: 100%; height: 100%; }
+@media(max-width:680px) { .guest-wordmark .atlas-logo { width: 140px; } }
+
+/* Photo-overlay headings must override the shared heading colour. */
+.landing-hero-content h1, .guide-hero-content h1, .welcome-layout > aside h1, .login-photo h1 { color: #fff; }
+
+/* Check-in is a reading and form-filling task: use comfortable body sizes. */
+.welcome-flow { color: #30382e; }
+.welcome-flow .text-xs, .welcome-flow .text-sm { font-size: 15px; line-height: 1.65; }
+.welcome-flow .text-stone, .welcome-flow .text-stone-light, .welcome-flow .text-gray-400, .welcome-flow .text-gray-500 { color: #596251; }
+.welcome-flow input, .welcome-flow select, .welcome-flow textarea { font-size: 16px; line-height: 1.5; }
+.welcome-flow input:not([type=checkbox]), .welcome-flow select { min-height: 46px; }
+.welcome-flow input::placeholder { color: #73796c; }
+.welcome-flow .btn-primary { min-height: 48px; font-size: 16px; }
+.welcome-flow-heading > p:last-child { font-size: 16px; color: #596251; }
+.welcome-support { font-size: 14px; color: #596251; }
+.welcome-support a { color: #405735; text-decoration: underline; }
+.guest-site .guide-intro, .guest-site .instruction p, .guest-site .instruction li, .guest-site .checkin-callout p, .guest-site .guide-tip p { font-size: 16px; color: #515d48; line-height: 1.75; }
+.guest-site .guide-navigation > button, .guest-site .guide-host-card p { font-size: 14px; color: #515d48; }
+.billing-section { margin: 28px 0; padding-top: 24px; border-top: 1px solid #ccd4c4; }
+.billing-section legend, .billing-review h3 { font-size: 20px; font-weight: 600; color: #30382e; }
+.billing-section > p, .billing-field small, .billing-review p { font-size: 15px; color: #596251; line-height: 1.7; }
+.billing-toggle { display: flex; align-items: flex-start; gap: 12px; margin: 22px 0; font-size: 16px; line-height: 1.5; color: #30382e; cursor: pointer; }
+.billing-toggle input { width: 20px; height: 20px; margin-top: 2px; accent-color: #526358; flex-shrink: 0; }
+.billing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.billing-field { display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #30382e; min-width: 0; }
+.billing-field input, .billing-field select, .billing-field textarea { padding: 10px 12px; border: 1px solid #9da994; border-radius: 6px; background: #fff; color: #30382e; width: 100%; }
+.billing-review { margin: 22px 0; padding: 20px; border: 1px solid #ccd4c4; border-radius: 6px; background: #f3f5ee; }
+.billing-review dl > div { margin-top: 10px; }
+.billing-review dt { font-size: 13px; color: #596251; }
+.billing-review dd { font-size: 16px; overflow-wrap: anywhere; }
+.billing-review h4 { margin-top: 16px; font-weight: 600; }
+.billing-review button { margin-top: 15px; font-size: 15px; text-decoration: underline; }
+@media(max-width:680px) { .billing-grid { grid-template-columns: 1fr; } .welcome-flow { padding-left: 5%; padding-right: 5%; } .welcome-flow .card { padding: 20px 16px; } }
+
+/* Preserve legibility after compact mobile layout rules. */
+.eyebrow { font-size: 12px; }
+.page-description, .section-heading p, .landing-intro > p:not(.eyebrow), .hospitality-note > p:last-of-type, .guest-apartment-info p:not(.eyebrow) { font-size: 16px; line-height: 1.7; color: #596251; }
+.filter-description, .company-select select, .guest-header nav.open, .experience-banner p:last-child { font-size: 14px; color: #596251; }
+.entity-form input, .entity-form textarea, .entity-form select { font-size: 16px; }
+.billing-field :is(input, select, textarea):focus-visible { outline: 2px solid #405735; outline-offset: 3px; }

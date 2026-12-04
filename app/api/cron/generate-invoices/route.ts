@@ -1,3 +1,4 @@
+import { invoiceBilling } from '@/lib/billing/schema'
 import { NextResponse, type NextRequest } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { sendInvoiceEmail } from '@/lib/resend/templates'
@@ -22,7 +23,7 @@ export async function GET(request: NextRequest) {
   const { data: reservations, error } = await supabase
     .from('reservations')
     .select(`
-      id, check_in, check_out, total_price, currency, city_tax_amount,
+      id, invoice_details, check_in, check_out, total_price, currency, city_tax_amount,
       platform_reservation_id, platform,
       guests ( email, first_name, last_name, billing_name, billing_address, billing_vat_number ),
       properties ( name, city )
@@ -32,6 +33,7 @@ export async function GET(request: NextRequest) {
     .is('invoice_id', null) as unknown as {
       data: Array<{
         id: string
+        invoice_details: unknown
         check_in: string
         check_out: string
         total_price: number | null
@@ -77,6 +79,9 @@ export async function GET(request: NextRequest) {
       continue
     }
 
+    const billing = invoiceBilling(res.invoice_details)
+    const customerName = billing?.customerName || `${guest.first_name ?? ''} ${guest.last_name ?? ''}`.trim()
+    const customerEmail = billing?.customerEmail || guest.email
     try {
       // Call accounting API to generate invoice
       const invoiceResponse = await fetch(`${accountingApiUrl}/invoices`, {
@@ -94,9 +99,18 @@ export async function GET(request: NextRequest) {
           currency: res.currency,
           cityTax: res.city_tax_amount,
           propertyName: res.properties?.name,
-          billingName: guest.billing_name ?? `${guest.first_name ?? ''} ${guest.last_name ?? ''}`.trim(),
-          billingAddress: guest.billing_address,
-          billingVat: guest.billing_vat_number,
+          billingName: billing ? (billing.business ? billing.company : customerName) : guest.billing_name || customerName,
+          billingAddress: billing ? (billing.business ? [billing.street,billing.city,billing.postalCode].join(', ') : null) : guest.billing_address,
+          billingVat: billing ? billing.vat || null : guest.billing_vat_number,
+          billingCompanyId: billing?.companyId || null,
+          billingContactName: billing?.contactName || customerName,
+          billingCountry: billing?.country || null,
+          billingEmail: customerEmail,
+          guestName: customerName,
+          guestEmail: customerEmail,
+          invoiceDetails: billing,
+          includeGuestNames: billing?.includeGuestNames || false,
+          guestNames: billing?.guestNames || [],
         }),
       })
 
@@ -119,9 +133,9 @@ export async function GET(request: NextRequest) {
       // Send invoice PDF if available
       if (invoiceData.pdf && guest.email) {
         const pdfBuffer = Buffer.from(invoiceData.pdf, 'base64')
-        const guestName = [guest.first_name, guest.last_name].filter(Boolean).join(' ') || 'Guest'
+        const guestName = customerName || 'Guest'
         await sendInvoiceEmail({
-          to: guest.email,
+          to: customerEmail,
           guestName,
           invoiceId: invoiceData.id,
           pdfBuffer,

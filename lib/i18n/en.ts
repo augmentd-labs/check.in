@@ -28,6 +28,10 @@ export const en = {
       verificationFailed: 'Verification failed. Please check your details and try again.',
     },
     account: {
+      confirmEmail: 'Confirm your email using the link in your inbox, then sign in here to continue.',
+      sessionExpired: 'Your session has expired. Please sign in again.',
+      linkFailed: 'Could not link your booking. Please try again.',
+
       registerTitle: 'Create your account',
       loginTitle: 'Sign in',
       registerDescription: 'Your account lets you access stay details, access codes, and invoices at any time.',

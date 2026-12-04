@@ -1,3 +1,4 @@
+import { AtlasLogo } from './atlas-logo'
 /* eslint-disable @next/next/no-img-element */
 import type { CompanyBranding } from '@/lib/branding/types'
 
@@ -29,6 +30,7 @@ export function CompanyLogo({
       />
     )
   }
+  if (company.name === 'Atlas Apartments') return <AtlasLogo className={className} />
   return (
     <span
       className={`font-display font-semibold tracking-tight text-ink leading-tight truncate ${textClassName}`}

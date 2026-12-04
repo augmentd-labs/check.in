@@ -29,6 +29,10 @@ export const sk = {
       verificationFailed: 'Overenie zlyhalo. Skontrolujte svoje údaje a skúste znova.',
     },
     account: {
+      confirmEmail: 'Potvrďte e-mail odkazom v doručenej správe a potom sa tu prihláste.',
+      sessionExpired: 'Vaša relácia vypršala. Prihláste sa znova.',
+      linkFailed: 'Rezerváciu sa nepodarilo priradiť. Skúste to znova.',
+
       registerTitle: 'Vytvorte si účet',
       loginTitle: 'Prihlásiť sa',
       registerDescription: 'Váš účet vám umožňuje prístup k detailom pobytu, prístupovým kódom a faktúram kedykoľvek.',

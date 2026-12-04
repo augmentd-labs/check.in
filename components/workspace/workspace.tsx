@@ -1,5 +1,6 @@
 'use client'
 
+import { AtlasLogo } from '@/components/brand/atlas-logo'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { Brand, Icon, type IconName } from './icon'
@@ -334,7 +335,7 @@ export function Workspace({
                         className="company-monogram"
                         style={{ background: company.color }}
                       >
-                        {company.initials}
+                        {company.id === 'atlas-apartments' ? <AtlasLogo /> : company.initials}
                       </span>
                       <div className="company-card-title">
                         <div>

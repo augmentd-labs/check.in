@@ -1,3 +1,4 @@
+import { BillingSchema } from '@/lib/billing/schema'
 import { NextResponse, type NextRequest } from 'next/server'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
@@ -21,6 +22,7 @@ const SubmitSchema = z.object({
   idNumber: z.string().min(1),
   phone: z.string().min(1),
   gdprConsent: z.literal(true),
+  billing: BillingSchema,
 })
 
 export async function POST(request: NextRequest) {
@@ -49,7 +51,7 @@ export async function POST(request: NextRequest) {
     reservationId,
     firstName, lastName, dateOfBirth, nationality,
     addressStreet, addressCity, addressPostalCode, addressCountry,
-    idType, idNumber, phone, gdprConsent,
+    idType, idNumber, phone, gdprConsent, billing,
   } = parsed.data
 
   const admin = createAdminClient()
@@ -98,7 +100,7 @@ export async function POST(request: NextRequest) {
   }
 
   // Upsert guest profile with all provided details
-  await admin.from('guests').upsert({
+  const { error: guestError } = await admin.from('guests').upsert({
     id: user.id,
     email: user.email,
     first_name: firstName,
@@ -116,6 +118,8 @@ export async function POST(request: NextRequest) {
     updated_at: new Date().toISOString(),
   })
 
+  if (guestError) return NextResponse.json({error: 'Could not save guest details. Please try again.'}, {status: 500})
+
   // Auto-accept decision
   const property = reservation.properties
   const autoAccept = shouldAutoAccept(
@@ -125,6 +129,7 @@ export async function POST(request: NextRequest) {
   const newStatus = autoAccept ? 'checked_in' : 'checkin_submitted'
 
   const updatePayload: Record<string, unknown> = {
+    invoice_details: {...billing, customerName: `${firstName} ${lastName}`.trim(), customerEmail: user.email || ''},
     status: newStatus,
     checkin_submitted_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
@@ -133,7 +138,8 @@ export async function POST(request: NextRequest) {
     updatePayload.checkin_accepted_at = new Date().toISOString()
   }
 
-  await admin.from('reservations').update(updatePayload).eq('id', reservationId)
+  const { error: reservationError } = await admin.from('reservations').update(updatePayload).eq('id', reservationId)
+  if (reservationError) return NextResponse.json({error: 'Could not save check-in and billing details. Please try again.'}, {status: 500})
 
   await logAudit({
     actorId: user.id,

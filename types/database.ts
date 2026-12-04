@@ -413,6 +413,7 @@ export type Database = {
           currency: string
           guest_id: string | null
           id: string
+          invoice_details: Json | null
           invoice_id: string | null
           invoice_sent_at: string | null
           lock_access_code: string | null
@@ -441,6 +442,7 @@ export type Database = {
           currency?: string
           guest_id?: string | null
           id?: string
+          invoice_details?: Json | null
           invoice_id?: string | null
           invoice_sent_at?: string | null
           lock_access_code?: string | null
@@ -469,6 +471,7 @@ export type Database = {
           currency?: string
           guest_id?: string | null
           id?: string
+          invoice_details?: Json | null
           invoice_id?: string | null
           invoice_sent_at?: string | null
           lock_access_code?: string | null

@@ -52,16 +52,20 @@ export async function POST(request: NextRequest) {
   }
 
   if (!reservation.guest_id) {
-    await admin.from('guests').upsert({
+    const { error: guestError } = await admin.from('guests').upsert({
       id: user.id,
       email: user.email,
       updated_at: new Date().toISOString(),
     })
 
-    await admin
+    if (guestError) return NextResponse.json({ error: 'Could not save guest profile' }, { status: 500 })
+
+    const { error: linkError } = await admin
       .from('reservations')
       .update({ guest_id: user.id, updated_at: new Date().toISOString() })
       .eq('id', reservation.id)
+
+    if (linkError) return NextResponse.json({ error: 'Could not link reservation' }, { status: 500 })
 
     await logAudit({
       actorId: user.id,

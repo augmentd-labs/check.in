@@ -1,0 +1,22 @@
+# Booking.com pricing connection paths
+
+Checked 24 October 2026 against primary vendor sources.
+
+- **Direct specialist integration exists now:** PriceLabs is an official Booking.com connectivity partner; direct integration launched July 2025. No PMS required. https://hello.pricelabs.co/connect-booking-com/ and https://hello.pricelabs.co/blog/pricelabs-launches-official-booking-com-integration/
+- PriceLabs direct sends daily rates, minimum stays, check-in/out restrictions. Only per-room pricing is pushed, not per-guest pricing; occupancy supplements can be configured in Booking.com. At least one standard rate plan needed. Default pricing window one year, extended 720 days on request. https://help.pricelabs.co/portal/en/kb/articles/how-to-integrate-pricelabs-with-booking
+- **No availability sync from PriceLabs direct.** PriceLabs says calendars must be synced separately (e.g. iCal); iCal may need re-establishing after switching connectivity provider and remains subject to Booking.com's eligibility. If already using a PMS/channel manager, PriceLabs explicitly instructs to integrate with PMS instead: PriceLabs → PMS → Booking.com. Same KB above.
+- **Custom direct Booking.com API is not an easy owner integration:** official Booking.com portal says it does not accept direct individual-property connections, and new connectivity-provider integrations are paused until further notice. Existing approved PMS/channel manager is the practical bridge. https://connect.booking.com/?lang=en
+- Rates & Availability API requires certification; reservation API requires certification plus PCI/PII compliance. https://developers.booking.com/connectivity/docs/going_live
+
+## PMS/channel-manager approaches
+
+- Smoobu has Booking.com API integration, central prices/availability out and bookings in. PriceLabs can send rates + minimum stays to Smoobu, then Smoobu forwards to Booking.com. PMS direct-channel calendar updates within minutes vs iCal external fetch schedules can take hours. https://support.smoobu.com/hc/en-us/articles/360003170920-How-do-I-connect-Booking-com-to-Smoobu and https://help.pricelabs.co/portal/en/kb/articles/smoobu and https://support.smoobu.com/hc/en-us/articles/360006559560-How-does-Smoobu-keep-my-calendars-in-sync
+- Smoobu own **built-in Dynamic Pricing** add-on is currently €12.99/property/month plus underlying Smoobu subscription; 30-day trial (60 days on Teams Pro+ per support page). Market-based nightly rates, floor/ceiling, manual overrides, per-property activation. Cannot run alongside another pricing engine. Pushes to connected channels including Booking.com, Airbnb, own booking engine. Needs enough comparable market data. https://support.smoobu.com/hc/en-us/articles/21966779906834-What-Smoobu-Dynamic-Pricing-is-what-it-costs-and-what-happens-if-you-turn-it-off and https://www.smoobu.com/en/smoobu-dynamic-pricing/
+- Smoobu restrictions support differs: sends prices + minimum stay for one Booking.com rate plan; extra guest fees, check-in/out days, notice, maximum stays are configured in Booking.com. https://support.smoobu.com/hc/en-us/articles/360019882019-How-do-I-use-Smoobu-with-the-Booking-com-Extranet
+- PriceLabs integration list includes Beds24, Guesty, Lodgify, Smoobu, Hostaway, Hostfully, Hospitable and many others. https://help.pricelabs.co/portal/en/kb/articles/available-integrations
+- Hospitable documents same architecture for PriceLabs/Beyond/Wheelhouse/DPGO → Hospitable → Booking.com and other channels. Can apply channel markup. PriceLabs pushes normally daily, manual Sync Now possible; price edits must be in pricing tool because later pushes overwrite PMS edits. https://help.hospitable.com/en/articles/4710514-how-third-party-dynamic-pricing-tools-sync-with-hospitable and https://help.hospitable.com/en/articles/4596787-how-to-connect-pricelabs-to-hospitable
+
+## Native Booking.com and Lodgify cautions
+
+- Search did **not** establish a currently available Booking.com native AI autopricing tool for apartment owners. Old RateIntelligence / RateManager results are mostly 2016–2020 material. Do not recommend them as current solutions without checking an actual extranet account; rate-plan/promotional features are not equivalent to an independent revenue engine.
+- Lodgify fee PDF says 0.8% examples, but it is a September 2023 legacy PDF. Contemporary secondary search results claim September 2026 plans changed to Beyond-powered pricing included in some tiers. No current primary page retrieved in search; avoid quoting legacy 0.8% as current.

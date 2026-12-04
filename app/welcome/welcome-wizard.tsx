@@ -1,5 +1,6 @@
 'use client'
 
+import { BillingFields, CountryPicker, emptyBilling, billingLabels, type BillingForm } from '@/components/workspace/billing-fields'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
@@ -24,6 +25,7 @@ interface VerifiedReservation {
 }
 
 interface GuestForm {
+  billing: BillingForm
   firstName: string
   lastName: string
   dateOfBirth: string
@@ -278,34 +280,35 @@ function AccountStep({ w, reservation, onDone }: {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  async function linkReservation() {
-    await fetch('/api/checkin/link-reservation', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ reservationId: reservation.reservationId }),
-    })
-  }
-
-  async function handleRegister(e: React.FormEvent) {
+  async function authenticate(e: React.FormEvent, register: boolean) {
     e.preventDefault()
     setLoading(true)
     setError(null)
-    const { error: signUpError } = await supabase.auth.signUp({ email, password })
-    if (signUpError) { setError(signUpError.message); setLoading(false); return }
-    await linkReservation()
-    setLoading(false)
-    onDone()
-  }
-
-  async function handleLogin(e: React.FormEvent) {
-    e.preventDefault()
-    setLoading(true)
-    setError(null)
-    const { error: loginError } = await supabase.auth.signInWithPassword({ email, password })
-    if (loginError) { setError(loginError.message); setLoading(false); return }
-    await linkReservation()
-    setLoading(false)
-    onDone()
+    try {
+      const { data, error: authError } = register
+        ? await supabase.auth.signUp({ email, password })
+        : await supabase.auth.signInWithPassword({ email, password })
+      if (authError) throw authError
+      if (!data.session) {
+        setMode('login')
+        setError(w.account.confirmEmail)
+        return
+      }
+      const response = await fetch('/api/checkin/link-reservation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reservationId: reservation.reservationId }),
+      })
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}))
+        throw new Error(response.status === 401 ? w.account.sessionExpired : body.error || w.account.linkFailed)
+      }
+      onDone()
+    } catch (error) {
+      setError(error instanceof Error ? error.message : w.account.linkFailed)
+    } finally {
+      setLoading(false)
+    }
   }
 
   const a = w.account
@@ -319,7 +322,7 @@ function AccountStep({ w, reservation, onDone }: {
         {mode === 'register' ? a.registerDescription : a.loginDescription}
       </p>
       {error && <ErrorBox message={error} />}
-      <form onSubmit={mode === 'register' ? handleRegister : handleLogin} className="space-y-4">
+      <form onSubmit={(e) => authenticate(e, mode === 'register')} className="space-y-4">
         <InputField label={a.emailLabel} id="email" type="email" value={email}
           onChange={setEmail} required autoComplete="email" />
         <InputField label={a.passwordLabel} id="password" type="password" value={password}
@@ -349,11 +352,12 @@ function AccountStep({ w, reservation, onDone }: {
 
 // ─── Step 4: Guest details ────────────────────────────────────────────────────
 
-function DetailsStep({ w, form, onChange, onNext }: {
+function DetailsStep({ w, form, onChange, onNext, locale }: {
   w: W
   form: GuestForm
   onChange: (f: Partial<GuestForm>) => void
   onNext: () => void
+  locale: Locale
 }) {
   const d = w.details
   return (
@@ -390,9 +394,7 @@ function DetailsStep({ w, form, onChange, onNext }: {
               <InputField label={d.postalCode} id="postal" value={form.addressPostalCode}
                 onChange={(v) => onChange({ addressPostalCode: v })} autoComplete="postal-code" />
             </div>
-            <InputField label={d.country} id="country" value={form.addressCountry}
-              onChange={(v) => onChange({ addressCountry: v.toUpperCase() })} required
-              placeholder={d.countryPlaceholder} hint={d.countryHint} autoComplete="country" />
+            <CountryPicker label={d.country} id="country" value={form.addressCountry} locale={locale} onChange={addressCountry=>onChange({addressCountry})}/>
           </div>
         </div>
 
@@ -409,6 +411,8 @@ function DetailsStep({ w, form, onChange, onNext }: {
               placeholder={d.documentNumberPlaceholder} />
           </div>
         </div>
+
+        <BillingFields value={form.billing} locale={locale} onChange={billing=>onChange({billing})}/>
 
         <button type="submit"
           className="btn-primary w-full"
@@ -452,10 +456,13 @@ function GuestsStep({ w, reservation, onNext }: { w: W; reservation: VerifiedRes
 
 // ─── Step 6: Review + GDPR + submit ──────────────────────────────────────────
 
-function ReviewStep({ w, reservation, form, onSuccess }: {
+function ReviewStep({ w, reservation, form, onSuccess, onAuthRequired, onBack, locale }: {
   w: W
   reservation: VerifiedReservation
   form: GuestForm
+  locale: Locale
+  onBack: () => void
+  onAuthRequired: () => void
   onSuccess: (autoAccepted: boolean) => void
 }) {
   const r = w.review
@@ -486,10 +493,12 @@ function ReviewStep({ w, reservation, form, onSuccess }: {
         idNumber: form.idNumber,
         phone: form.phone,
         gdprConsent: true,
+        billing: {...form.billing, guestNames: form.billing.guestNamesText.split('\n').map(n=>n.trim()).filter(Boolean)},
       }),
     })
 
     setLoading(false)
+    if (res.status === 401) { onAuthRequired(); return }
     if (!res.ok) {
       const body = await res.json().catch(() => ({})) as { error?: string }
       setError(body.error ?? r.submissionFailed)
@@ -526,6 +535,7 @@ function ReviewStep({ w, reservation, form, onSuccess }: {
 
       {error && <ErrorBox message={error} />}
 
+      <section className="billing-review"><h3>{billingLabels[locale].title}</h3><p>{form.firstName} {form.lastName} · {locale === 'sk' ? 'E-mail vášho účtu' : 'Your account email'}</p>{form.billing.business && <dl>{(['company','contactName','vat','companyId','street','city','postalCode','country'] as const).map(key=><div key={key}><dt>{billingLabels[locale][key]}</dt><dd>{form.billing[key]}</dd></div>)}</dl>}{form.billing.includeGuestNames&&<><h4>{billingLabels[locale].guestNamesText}</h4><p className="whitespace-pre-line">{form.billing.guestNamesText}</p></>}<button type="button" className="text-link" onClick={onBack}>{locale==='sk'?'Upraviť údaje':'Edit details'}</button></section>
       <form onSubmit={handleSubmit} className="space-y-4">
         <label className="flex items-start gap-3 cursor-pointer">
           <input type="checkbox" checked={gdpr} onChange={(e) => setGdpr(e.target.checked)} required
@@ -548,6 +558,7 @@ export default function WelcomeWizard({
   isLoggedIn,
   existingProfile,
   dict,
+  locale,
 }: {
   isLoggedIn: boolean
   existingProfile: ExistingProfile | null
@@ -561,6 +572,7 @@ export default function WelcomeWizard({
   const [reservation, setReservation] = useState<VerifiedReservation | null>(null)
 
   const [form, setForm] = useState<GuestForm>({
+    billing: {...emptyBilling},
     firstName: existingProfile?.firstName ?? '',
     lastName: existingProfile?.lastName ?? '',
     dateOfBirth: '',
@@ -578,10 +590,19 @@ export default function WelcomeWizard({
     setForm((prev) => ({ ...prev, ...partial }))
   }
 
-  function handleVerified(res: VerifiedReservation) {
+  async function handleVerified(res: VerifiedReservation) {
     setReservation(res)
     updateForm({ phone: res.collectedPhone })
-    setStep(isLoggedIn ? 'details' : 'account')
+    if (isLoggedIn) {
+      try {
+        const response = await fetch('/api/checkin/link-reservation', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reservationId: res.reservationId }),
+        })
+        if (response.ok) { setStep('details'); return }
+      } catch { /* Let the guest sign in again without discarding details. */ }
+    }
+    setStep('account')
   }
 
   if (step === 'done') {
@@ -647,7 +668,7 @@ export default function WelcomeWizard({
       {step === 'details' && reservation && (
         <>
           <ReservationBanner res={reservation} w={w} />
-          <DetailsStep w={w} form={form} onChange={updateForm} onNext={() => setStep('guests')} />
+          <DetailsStep locale={locale} w={w} form={form} onChange={updateForm} onNext={() => setStep('guests')} />
         </>
       )}
 
@@ -663,6 +684,9 @@ export default function WelcomeWizard({
           w={w}
           reservation={reservation}
           form={form}
+          locale={locale}
+          onBack={() => setStep('details')}
+          onAuthRequired={() => setStep('account')}
           onSuccess={(autoAccepted) => setStep(autoAccepted ? 'done' : 'pending')}
         />
       )}

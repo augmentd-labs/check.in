@@ -1,4 +1,5 @@
 'use client'
+import { AtlasLogo } from '@/components/brand/atlas-logo'
 import Link from 'next/link'
 import { useState, type CSSProperties } from 'react'
 import { useWorkspace } from '@/lib/workspace/store'
@@ -31,11 +32,13 @@ export function WelcomeFrame({
           }
           className="guest-wordmark"
         >
+          {company.id === 'atlas-apartments' ? <AtlasLogo /> : <>
           <span className="guest-logo-mark">
             <Icon name="home" size={23} />
           </span>
           {company.name}
           <span>YOUR STAY, MADE SIMPLE</span>
+          </>}
         </Link>
         <span className="powered-by">
           <Brand /> <a href="https://augmentd.eu" target="_blank" rel="noreferrer">by Augmentd Labs</a>
